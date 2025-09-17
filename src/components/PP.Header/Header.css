@@ -1,0 +1,52 @@
+.header-content_10{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--body-background);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .5rem .75rem;
+    border-bottom: 1px solid var(--line-1);
+}
+
+.selection_10{
+    --radius: .4rem;
+}
+
+.selection_10 .selection-head_03{
+    padding: .25rem .5rem;
+}
+
+.line_sb10{
+    border: 0;
+    margin: 0;
+    border-left: 1px solid var(--line-2);
+    height: 1rem;
+}
+
+.sort-btn_10{
+    border-radius: .4rem;
+    width: 1.85rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--border-light);
+    background-color: var(--card-bg-2);
+    color: var(--text-light);
+    transition: .3s;
+    cursor: pointer;
+}
+.sort-btn_10:not(.active_sb10):hover{
+    border-color: var(--border);
+    color: var(--textt);
+}
+
+.active_sb10{
+    border-color: var(--primary-dark);
+    color: var(--primary);
+}
+
+.search-content_10{
+    width: 50%;
+    max-width: 25rem;
+}

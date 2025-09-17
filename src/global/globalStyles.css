@@ -1,0 +1,114 @@
+.h-full{
+    height: 100%;
+}
+.w-full{
+    width: 100%;
+}
+
+.flex{
+    display: flex;
+}
+.flex-center{
+    display: flex;
+    align-items: center;
+}
+.justfy-center{
+    justify-content: center !important;
+}
+.justfy-sb{
+    justify-content: space-between !important;
+}
+.justfy-sa{
+    justify-content: space-around !important;
+}
+.justfy-se{
+    justify-content: space-evenly !important;
+}
+
+.self-end{
+    align-self: flex-end !important;
+}
+
+.icon-center{
+    display: grid;
+    place-items: center;
+}
+
+.gap-0{
+    gap: 0 !important;
+}
+.gap-1{
+    gap: .25rem !important;
+}
+
+.gap-2{
+    gap: .5rem !important;
+}
+.gap-3{
+    gap: .75rem !important;
+}
+.gap-4{
+    gap: 1rem !important;
+}
+
+.p-0{
+
+}
+
+.p-1{
+    padding: .25rem !important ;
+}
+.p-2{
+    padding: .5rem !important ;
+}
+
+.px-1{
+    padding-inline: .25rem !important ;
+}
+.px-2{
+    padding-inline: .5rem !important ;
+}
+
+.px-4{
+    padding-inline: 1rem !important;
+}
+
+.py-0{
+    padding-block: 0 !important;
+}
+.py-1{
+    padding-block: .5rem !important; 
+}
+.py-2{
+    padding-block: .75rem !important;
+}
+.py-3{
+    padding-block: 1rem !important;
+}
+
+.m-0{
+    margin: 0 !important;
+}
+
+.puls{
+  --puls-color: var(--primary);
+  animation: 2s infinite puls-animation;
+}
+
+
+@keyframes puls-animation {
+    0% {
+        -moz-box-shadow: 0 0 0 0 var(---puls-color);
+        box-shadow: 0 0 0 0 var(--puls-color);
+    }
+
+    70% {
+        -moz-box-shadow: 0 0 0 10px transparent;
+        box-shadow: 0 0 0 10px transparent;
+    }
+
+    100% {
+        -moz-box-shadow: 0 0 0 0 transparent;
+        box-shadow: 0 0 0 0 transparent;
+    }
+}

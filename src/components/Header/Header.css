@@ -1,0 +1,55 @@
+.header_01{
+    max-width: 95rem;
+    margin-inline: auto;
+    padding: .5rem 1rem;
+    margin-bottom: .5rem;
+}
+
+.content_01{
+    background-color: var(--card-bg-1);
+    color: var(--text);
+    box-shadow: var(--card-shadow);
+    padding: .25rem 1rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.buttons_01{
+    display: flex;
+    gap: .25rem;
+}
+
+.add-btn_01{
+    position: relative;
+    width: 6.5rem;
+    text-align: end;
+    padding-inline: 1rem 1.25rem;
+    background-color: var(--primary);
+    color: var(--btn-text);
+    overflow: hidden;
+}
+
+.add-btn_01:hover{
+    background-color: var(--primary-light);
+    scale: .97;
+}
+
+.add-btn_01 .icon{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 2rem;
+    transition: .3s;
+    background-color: var(--primary-dark);
+    z-index: 1;
+}
+
+
+.add-btn_01:hover .icon{
+    width: 100%;
+    scale: 1.75;
+}

@@ -1,0 +1,167 @@
+@import url(./global/Normalize.css);
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --body-background: #EBEBEB;
+  --body-color: #010410;
+
+  --primary: #FF0085;
+  --primary-light: #FF55AD;
+  --primary-dark: #CE006C;
+  --primary-50: #ff008490;
+  --primary-100: #ff008435;
+
+  --text: #010410;
+  --text-light: #64748b;
+  --text-xlight: #94a3b8;
+
+  --btn-text: #ffffff;
+  --btn-text-light: #d1d5db;
+  --btn-text-2: #202020;
+  --text-2: #e2e8f0;
+
+  --link: #0ea5e9;
+
+  --label-bg: #334155;
+  --card-bg-1: #ffffff;
+  --card-bg-2: #f1f5f9;
+
+  --border: #4b5563;
+  --border-light: #d1d5db;
+  --line-1: #6b7280;
+  --line-2: #9ca3af;
+
+  --red: #F20C4B;
+  --red-50: #F20C4B60;
+  --red-100: #c80037;
+  --green: #0EDD00;
+  --green-50: #14ed0c4d;
+
+  --card-shadow: -1px -1px 2px 0px rgba(255, 255, 255, 0.3), 3px 2px 10px -1px rgba(2, 2, 20, 0.2);
+  --card-shadow-2: -1px -1px 2px 0px rgba(255, 255, 255, 0.2), 2px 1px 6px -1px rgba(2, 2, 20, 0.2);
+  --btn-shadow-inset: inset -2px -2px 8px 0px #65031f5e;
+
+  --shadow-1: 0 5px 16px 1px #00000030;
+  --card-shadow-inset: ;
+  --shadow-3: ;
+  --btn-shadow: ;
+  --shadow-color-1: #00000030;
+  --shadow-color-2: ;
+
+
+  --option-btn: #64748b;
+}
+
+:root[them="dark"] {
+  --black: #000000;
+  --white: #ffffff;
+  --body-background: #242A2F;
+  /* 2b385a  /  181b24  /  152238 /  252c33  */
+  --body-color: #ececec;
+
+  --primary: #FF0085;
+  --primary-light: #FF55AD;
+  --primary-dark: #CE006C;
+  --primary-100: #ff008490;
+  --primary-50: #ff008435;
+
+  --text: #ececec;
+  --text-light: #999da5;
+  --text-xlight: #6b7280;
+
+  --btn-text: #ffffff;
+  --btn-text-light: #d1d5db;
+  --btn-text-2: #202020;
+  --text-2: #e2e8f0;
+
+
+  --link: #0ea5e9;
+
+  --label-bg: #252A34;
+  --card-bg-1: #343a43;
+  /*3d4b78  /  242635  /  1c2e4a /  3a4750  */
+  --card-bg-2: #252A34;
+
+  --border: #94a3b8;
+  --border-light: #4b5563;
+  --line-1: #5d6575;
+  --line-2: #aab4c7;
+
+  --red: #f30a29;
+  --red-50: #F20C4B60;
+  --red-100: #c80037;
+  --green: #17f806;
+  --green-50: #17f8064d;
+
+  --shadow-1: 0 5px 16px 1px #00000030;
+  --card-shadow: -1px -1px 2px 0px rgba(255, 255, 255, 0.3), 2px 2px 8px 0 rgba(2, 2, 20, 0.3);
+  --card-shadow-2: -1px -1px 2px 0px rgba(255, 255, 255, 0.3), 2px 2px 8px 0 rgba(2, 2, 20, 0.3);
+  --card-shadow-inset: ;
+  --shadow-3: ;
+  --btn-shadow: ;
+  --btn-shadow-inset: inset 0 0 8px 0px #000000bf;
+  --shadow-color-1: #00000030;
+  --shadow-color-2: ;
+
+
+  --input-bg: #2A2F39;
+  --input-label: ;
+
+  --option-btn: #94a3b8;
+
+
+}
+
+/* min-width : 980 px */
+
+:root {
+  line-height: 1.5;
+  font-weight: 400;
+
+  wcolor-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--main-font);
+  background-color: var(--body-background);
+  color: var(--body-color);
+}
+
+.h1,
+h1 {
+  font-size: calc(1rem + .9vw)
+}
+
+.h2,
+h2 {
+  font-size: calc(1rem + .8vw);
+}
+
+.h3,
+h3 {
+  font-size: calc(1rem + .5vw)
+}
+
+.h4,
+h4 {
+  font-size: calc(1rem + .2vw)
+}
+
+.h5,
+h5 {
+  font-size: 1rem
+}
+
+.h6,
+h6 {
+  font-size: .9rem
+}

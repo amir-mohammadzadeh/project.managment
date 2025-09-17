@@ -1,0 +1,139 @@
+.selection-wrapper_03 {
+    --background: var(--card-bg-1);
+    --radius: .75rem;
+    position: relative;
+    min-width: 10rem;
+    z-index: 10;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+.label_03{
+    color: var(--text-light);
+    display: inline-block;
+    padding-bottom: .2rem;
+    padding-inline-start: .5rem;
+}
+
+.error_03{
+    position: absolute;
+    font-size: .9rem;
+    bottom: -1.3rem;
+    right: .5rem;
+    color: var(--red);
+}
+
+.selection-wrapper_03:has(.error_03) > .selection-head_03{
+    border-color: var(--red);
+}
+
+.selection-head_03 {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .5rem;
+    border-radius: var(--radius);
+    border: 2px solid var(--border-light);
+    background-color: var(--background );
+    cursor: pointer;
+    transition: .3s;
+}
+
+.icon_03 {
+    transition: .3s;
+    transform: translateY(2px);
+}
+.selection-wrapper_03:has(.menu_03) .icon_03{
+    transform: rotate(90deg) translateY(2px);
+}
+
+.menu_03 {
+    position: absolute;
+    left: 0;
+    margin-top: .25rem;
+    width: 100%;
+    padding: .5rem 0;
+    border-radius: .5rem;
+    background-color: var(--background );
+    border: 1px solid var(--border-light);
+    box-shadow: 0 3px 10px 0 #00000080;
+    animation: .3s dropDown-animation normal;
+    transform-origin: top;
+}
+
+.options_03 {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    overflow-y: auto;
+    max-height: var(--menu-max-height);
+    scrollbar-width: none;
+}
+
+.options_03::-webkit-scrollbar {
+    width: 0;
+}
+
+.option_03 {
+    padding: .25rem .75rem;
+    line-height: 1.5rem;
+    color: var(--text);
+    transition: .3s;
+}
+
+.option_03:hover {
+    background-color: var(--card-bg-2);
+    padding-inline-start: 1rem;
+}
+
+.default_03 {
+    opacity: .8;
+}
+
+.search-box_03{
+    margin-bottom: .25rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--line-2);
+}
+
+.search-input_03{
+    width: 95%;
+    display: block;
+    padding: .25rem .5rem;
+    border-radius: .5rem;
+    border: 1px solid var(--border-light);
+    color: var(--text);
+    background-color: transparent;
+    margin-inline: auto;
+}
+
+/*\_______ D A R K - M O D E ___________/*/
+
+:root[them="dark"] .selection-wrapper_03{
+    --background: var(--card-bg-2);
+}
+
+:root[them="dark"] .option_03:hover{
+    background-color: var(--card-bg-1);
+}
+
+/*\_______      E N D      ___________/*/
+
+@keyframes dropDown-animation {
+    from {
+        transform: rotateX(90deg);
+    }
+    to {
+        transform: rotateX(0deg);
+    }
+}
+
+@media screen and (max-width:568px) {
+    .selection-head_03{
+        height: 3rem;
+    }
+}
+

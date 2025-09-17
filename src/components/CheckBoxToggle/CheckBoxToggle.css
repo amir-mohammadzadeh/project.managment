@@ -1,0 +1,14 @@
+.checkbox_06{
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    width: max-content;
+}
+
+.checkbox_06 input{
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--primary);
+    color-scheme: light;
+    cursor: pointer;
+}

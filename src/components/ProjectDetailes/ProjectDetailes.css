@@ -1,0 +1,46 @@
+.detailes_14{
+    border-left:  2px solid var(--line-2);
+    padding-inline-start: .5rem ;
+    height: 86dvh;
+    
+}
+.detailes-content_14{
+    padding: 2rem 1rem;
+}
+
+.title_14{
+    text-align: center;
+}
+
+.status_14{
+    --color: #000 ;
+    margin-block: 1.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--color);
+}
+.circle_14{
+    --puls-color: var(--color) ;
+    width: .85rem;
+    height: .85rem;
+    display: inline-block;
+    background-color: var(--color);
+    border-radius: 50%;
+}
+
+
+.detailes-item_14{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.25rem;
+}
+
+.label_14{
+    font-size: .9rem;
+    color: var(--text-light);
+}
+
+.value_14{
+    padding-inline-start: .75rem;
+}

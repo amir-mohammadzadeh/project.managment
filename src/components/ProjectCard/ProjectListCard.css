@@ -1,0 +1,117 @@
+.prj-card_11 {
+    --menu-width: 15rem;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    margin-inline: auto;
+    border-radius: .75rem;
+    box-shadow: var(--card-shadow-2);
+}
+
+.card-content_11 {
+    position: relative;
+    padding: .75rem 1rem;
+    border-radius: .75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background-color: var(--card-bg-1);
+    transition: .3s;
+}
+
+.title_11 {
+    flex: 2 0 15rem;
+    margin: 0;
+}
+
+.title_11 span {
+    padding-inline-end: .25rem;
+    color: var(--text-light);
+}
+
+.value-content_11 {
+    flex: 2 0 8rem;
+    max-width: 20rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem
+}
+
+.value-item_11 {
+    font-size: 1.25rem;
+}
+
+.value-item_11:nth-child(1) {
+    color: var(--green);
+}
+
+.value-item_11:nth-child(2) {
+    color: var(--red);
+}
+
+.value-item_11 sub {
+    padding-inline-start: .25rem;
+}
+
+.status_11 {
+    text-align: center;
+    padding-inline: 2rem 3rem;
+}
+
+.sub-info_11 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding-inline: 1rem;
+    flex: 1 0 15%;
+}
+
+.select-btn_11 {
+    position: absolute;
+    top: calc(50% - .75rem);
+    right: .75rem;
+    z-index: 1;
+}
+
+.circle_11 {
+    --puls-color: var(--green);
+    display: inline-block;
+    width: .75rem;
+    height: .75rem;
+    border-radius: 50%;
+    background-color: var(--green);
+}
+
+/*\_____ D A R K - M O D E _______/*/
+:root[them="dark"] .prj-card_11 {
+    box-shadow: var(--card-shadow);
+    border-radius: .75rem;
+}
+
+
+
+@media screen and (max-width: 1200px) {
+    .card-content_11 {
+        display: grid;
+        grid-template-columns: 18rem 1fr auto;
+        gap: .5rem 1rem;
+    }
+
+    .value-content_11 {
+        flex-direction: column;
+        gap: .25rem;
+        grid-row: span 2;
+    }
+
+    .sub-info_11 {
+        justify-content: start;
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .status_11 {
+        grid-row: span 2;
+    }
+}

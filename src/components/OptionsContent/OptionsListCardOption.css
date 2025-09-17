@@ -1,0 +1,105 @@
+/*|______________ PROJECT LIST-CARD OPTIONS _____________|*/
+.swipe-button_l05 {
+    position: absolute;
+    right: -1.1rem;
+    top: calc(50% - 1.5rem);
+    width: 3rem;
+    height: 3rem;
+    transform: translateX(0) rotateY(0);
+    transition: .3s;
+    color: var(--primary);
+    z-index: 2;
+    cursor: pointer;
+}
+
+.swipe-button_l05:hover{
+    color: var(--primary-dark);
+}
+
+.options-content_l05 {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: var(--menu-width);
+    height: 100%;
+    padding-inline: 1.75rem;
+    border-radius: .75rem;
+    background-color: var(--primary);
+    z-index: 1;
+    transition: .3s;
+    transform: translateX(100%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.option-item_l05 .icon {
+    transition: .3s;
+    display: inline-block;
+}
+
+
+.option-item_l05 {
+    position: relative;
+    flex-grow: 1;
+    text-align: center;
+    color: var(--btn-text-light);
+}
+
+.option-label_l05 {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 0;
+    opacity: 0;
+    transition: .3s;
+    width: max-content;
+}
+
+.option-item_l05:hover {
+    color: var(--btn-text);
+    cursor: pointer;
+}
+
+.option-item_l05:hover>.icon {
+    transform: translate(120%, -25%) scale(.75);
+}
+
+.option-item_l05:hover>.option-label_l05 {
+    opacity: 1;
+}
+
+.menu-line_l05 {
+    margin: 0;
+    height: 80%;
+    border: 0;
+    border-left: 2px solid var(--white);
+    transform: rotate(25deg);
+}
+
+.menu_open_A11 {
+    transform: translateX(calc(.75rem - var(--menu-width))) rotateY(180deg);
+    color: var(--black);
+}
+.menu_open_A11:hover{
+    color: var(--white);
+}
+
+.menu_open_B11 {
+    filter: blur(1.25px);
+}
+
+.menu_open_C11 {
+    transform: translateX(0);
+    box-shadow: -5px 0 10px 0px var(--shadow-color-1);
+}
+
+
+
+@media screen and (max-width: 1200px) {
+    .options-content_l05 {
+        height: 3.5rem;
+        top: calc(50% - 1.75rem);
+    }
+}
