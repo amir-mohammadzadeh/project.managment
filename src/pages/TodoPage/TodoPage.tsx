@@ -45,13 +45,6 @@ const TodoPage = () => {
                 <div className="project-info_p2">
                     <ProjectDetailes />
                 </div>
-
-                <div className="testbtn" hidden>
-                    <div className="icon">
-                        {"<"}
-                    </div>
-                </div>
-
             </div>
         </div>
     )

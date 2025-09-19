@@ -55,7 +55,7 @@ const CardContent = ({ onAction, cardID }: fp) => {
       </div>
       
       {isDone &&
-        <div className="complet-img_15">
+        <div className="complet-img_15 icon-center">
           <div className="img-mask" style={{ "--mask-img": `url(${DONE_IMAGE_2})` } as CSSProperties} />
         </div>
       }
