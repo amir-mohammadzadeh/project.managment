@@ -17,10 +17,6 @@ const ToDoCard = ({ theme, id }: Prop) => {
   const [isDone, setIsDone] = useState(false);
   const [isPin, setIsPin] = useState(false);
 
-  const cardTheme = {
-    background: isDone ? "#404040" : theme[0],
-    iconsColor: isDone ? "#060606" : theme[1]
-  }
 
   const cardStyles = {
     "--color-dark": theme[2],
@@ -33,7 +29,7 @@ const ToDoCard = ({ theme, id }: Prop) => {
   const cardActionsHandler = (actionName: string, ...arg: any) => {
 
     switch (actionName) {
-      case "DONE": setCardToDone(arg[0])
+      case "DONE": setCardToDone(arg[0])  // setCardToDone(arg[0])
 
         break
       case "REMAIND":
@@ -54,24 +50,18 @@ const ToDoCard = ({ theme, id }: Prop) => {
 
 
   const setCardToDone = (status: boolean) => {
-    const l = cardContent.current?.parentElement
-    console.log('Is Done....', status)
-    if (status) {
-      cardContent.current?.classList.add("tess")
-      setTimeout(() => {
-        cardContent.current?.classList.remove("tess")
-        l?.removeChild(cardContent.current as HTMLDivElement)
-        l?.appendChild(cardContent.current as HTMLDivElement)
-        setIsDone(status)
-      }, 450)
-    } else setIsDone(status)
-
+    if(status){
+      cardContent.current?.classList.add("card-done_15")
+      setTimeout(()=>{
+        cardContent.current?.classList.remove("card-done_15")
+      }, 1500)
+    }
   }
 
 
 
   return (
-    <div className="card_15 un-selecte"
+    <div className={`card_15 un-selecte`}
       ref={cardContent}
       style={cardStyles as CSSProperties}
       onDoubleClick={() => setIsDone(!isDone)}

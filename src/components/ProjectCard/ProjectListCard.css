@@ -85,7 +85,7 @@
 }
 
 /*\_____ D A R K - M O D E _______/*/
-:root[them="dark"] .prj-card_11 {
+:root[theme="dark"] .prj-card_11 {
     box-shadow: var(--card-shadow);
     border-radius: .75rem;
 }

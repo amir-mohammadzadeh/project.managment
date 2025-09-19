@@ -9,7 +9,7 @@
     background-color: var(--card-bg-1);
     color: var(--text);
     box-shadow: var(--card-shadow);
-    padding: .25rem 1rem;
+    padding: .5rem 1rem;
     border-radius: 1rem;
     display: flex;
     align-items: center;
@@ -18,8 +18,16 @@
 }
 
 .buttons_01{
+    padding-inline-end: .5rem;
     display: flex;
-    gap: .25rem;
+    align-items: center;
+    gap: 1rem;
+}
+
+.buttons_01 hr{
+    height: 1.5rem;
+    border: 0;
+    border-left: 2px solid var(--line-1);
 }
 
 .add-btn_01{

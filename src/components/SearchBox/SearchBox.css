@@ -31,11 +31,11 @@
 
 /*\_____ D A R K - M O D E _______/*/
 
-:root[them="dark"] .search-input_04 {
+:root[theme="dark"] .search-input_04 {
     box-shadow: inset 5px 5px 15px -1px #ffffff20, 1px 1px 1px 0 #ffffff33;
 }
 
-:root[them="dark"] .search-input_04:focus {
+:root[theme="dark"] .search-input_04:focus {
     box-shadow: inset 5px 5px 15px -1px transparent, 1px 1px 1px 0 transparent;
     background-color: var(--card-bg-2);
     border-color: var(--border);

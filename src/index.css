@@ -43,17 +43,14 @@
   --btn-shadow-inset: inset -2px -2px 8px 0px #65031f5e;
 
   --shadow-1: 0 5px 16px 1px #00000030;
-  --card-shadow-inset: ;
-  --shadow-3: ;
-  --btn-shadow: ;
   --shadow-color-1: #00000030;
-  --shadow-color-2: ;
 
-
+  --theme-btn-color: #d2d20a;
+  ;
   --option-btn: #64748b;
 }
 
-:root[them="dark"] {
+:root[theme="dark"] {
   --black: #000000;
   --white: #ffffff;
   --body-background: #242A2F;
@@ -102,14 +99,9 @@
   --btn-shadow: ;
   --btn-shadow-inset: inset 0 0 8px 0px #000000bf;
   --shadow-color-1: #00000030;
-  --shadow-color-2: ;
-
-
-  --input-bg: #2A2F39;
-  --input-label: ;
 
   --option-btn: #94a3b8;
-
+  --theme-btn-color: #a0a0a0;
 
 }
 

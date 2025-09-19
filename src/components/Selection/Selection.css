@@ -112,11 +112,11 @@
 
 /*\_______ D A R K - M O D E ___________/*/
 
-:root[them="dark"] .selection-wrapper_03{
+:root[theme="dark"] .selection-wrapper_03{
     --background: var(--card-bg-2);
 }
 
-:root[them="dark"] .option_03:hover{
+:root[theme="dark"] .option_03:hover{
     background-color: var(--card-bg-1);
 }
 
