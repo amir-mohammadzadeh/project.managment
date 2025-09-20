@@ -41,7 +41,7 @@ const ProjectGridCard = ({ selectMode }: Prop) => {
     console.log('ard render')
 
     const cardClickHandler = () => {
-        //navigate('/t')
+        //navigate('/todo-list/1')
         console.log("card clicked...")
     }
 

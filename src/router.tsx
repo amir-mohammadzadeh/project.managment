@@ -15,11 +15,11 @@ const routes = createBrowserRouter([
                 element:<ProjectsPage/>
             },
             {
-                path:"t",
+                path:"todo-list/:projectID",
                 element:<TodoPage/>
             },
             {
-                path:"a",
+                path:"add-new-project",
                 element:<AddNewProject />
             },
         ]

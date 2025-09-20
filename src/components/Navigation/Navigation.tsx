@@ -1,63 +1,45 @@
-import { Link } from 'react-router'
+import { NavLink } from 'react-router'
+import { TbHome } from 'react-icons/tb'
+import { PiFolderPlusLight, PiNotEquals } from 'react-icons/pi'
 import './Navigation.css' // => Code 02
-import { BiSolidHome } from 'react-icons/bi'
-import type { MouseEvent } from 'react'
-import { BsInfoCircle } from 'react-icons/bs'
 
 
 const Navigation = () => {
 
-
-    
 
     return (<>
         <div className="navigation_02">
 
             <div className="nav-content_02">
 
-                <Link to={"/"} className="link_02" >
-                    <div className="icon">
-                        <BiSolidHome size={28} />
-                    </div>
-                </Link>
+                <NavLink to={"/"} className={link => link.isActive ? "active-link_02" : ""} >
+                    <div className="link_02 ">
 
-                <Link to={"/t"} className="link_02" >
-                    <div className="icon">
-                        <BiSolidHome size={28} />
+                        <div className="icon">
+                            <TbHome size={28} />
+                        </div>
                     </div>
-                </Link>
+                </NavLink>
 
-                <Link to={"/a"} className="link_02" >
-                    <div className="icon">
-                        <BiSolidHome size={28} />
+                <NavLink to={"/add-new-project"} className={link => link.isActive ? "active-link_02" : ""} >
+                    <div className="link_02">
+
+                        <div className="icon">
+                            <PiFolderPlusLight size={28} />
+                        </div>
                     </div>
-                </Link>
+                </NavLink>
 
-                <Link to={""} className="link_02" >
-                    <div className="icon">
-                        <BiSolidHome size={28} />
+                
+                <NavLink to={"/todo-list/3"} className={link => link.isActive ? "active-link_02" : ""} >
+                    <div className="link_02">
+
+                        <div className="icon">
+                            <PiNotEquals size={28} />
+                        </div>
                     </div>
-                </Link>
+                </NavLink>
 
-                <Link to={""} className="link_02" >
-                    <div className="icon">
-                        <BiSolidHome size={28} />
-                    </div>
-                </Link>
-
-                <Link to={""} className="link_02" >
-                    <div className="icon">
-                        <BiSolidHome size={28} />
-                    </div>
-                </Link>
-
-                <hr className="line_02" />
-
-                <div className="link_02 info-btn_02">
-                    <div className="icon">
-                        <BsInfoCircle size={25} />
-                    </div>
-                </div>
 
             </div>
 
