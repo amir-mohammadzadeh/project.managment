@@ -1,10 +1,7 @@
-import Input, { TextInput } from '../../components/Input/Input'
-import DatePicker from "react-multi-date-picker"
-import './AddNewProject.css' // => Code p3
-import persian from "react-date-object/calendars/persian"
-import persian_fa from "react-date-object/locales/persian_fa"
-import FormDatePicker from '../../components/AP.FormDatePicker/FormDatePicker'
 import { TbSquareRoundedChevronLeft } from "react-icons/tb";
+import Input, { TextInput } from '../../components/Input/Input'
+import FormDatePicker from '../../components/AP.FormDatePicker/FormDatePicker'
+import './AddNewProject.css' // => Code p3
 
 const AddNewProject = () => {
 
@@ -20,9 +17,6 @@ const AddNewProject = () => {
 
   return (
     <div className="main_p3">
-
-
-
 
       <header className="header_p3">
         <div className="h3 m-0">

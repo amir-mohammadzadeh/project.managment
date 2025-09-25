@@ -13,6 +13,9 @@
     transition: filter .3s;
     z-index: 1;
 }
+.todo-content_p2:has(.open_A17){
+    z-index: unset;
+}
 
 .todo-grid_p2 {
     padding: .5rem;
