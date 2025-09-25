@@ -67,7 +67,7 @@ const Input = ({ className, label, defaultValue, type, onchage, readOnly, placeH
 }
 export default Input
 
-export const TextArea = ({ className, label, defaultValue, onchage, placeHolder, readOnly }: Prop) => {
+export const TextInput = ({ className, label, defaultValue, onchage, placeHolder, readOnly }: Prop) => {
     const id = useId()
     const [value, setValue] = useState<string | number | undefined>(defaultValue || "");
     const LABEL = useRef<string | null>(label)
@@ -93,7 +93,7 @@ export const TextArea = ({ className, label, defaultValue, onchage, placeHolder,
 
     return (
         <div className={`input-box_07 ${className || ""}`}>
-            <textarea id={"text" + id} dir='auto' value={value} placeholder={placeHolder} readOnly={readOnly} rows={1} onChange={onChangeHandler} ></textarea>
+            <textarea id={"text" + id} dir='auto' className="no-scrollbar" value={value} placeholder={placeHolder} readOnly={readOnly} rows={1} onChange={onChangeHandler} ></textarea>
             <label htmlFor={"text" + id}>
                 {useMemo(() => {
                     return LABEL.current?.split('').map((l, idx) =>

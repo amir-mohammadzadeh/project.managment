@@ -38,7 +38,6 @@ const ProjectGridCard = ({ selectMode }: Prop) => {
         const _op = payload ? 0.5 : 1;
         cardContent.current?.setAttribute("style", "opacity:" + _op)
     }
-    console.log('ard render')
 
     const cardClickHandler = () => {
         //navigate('/todo-list/1')

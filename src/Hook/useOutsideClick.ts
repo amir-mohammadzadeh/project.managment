@@ -13,9 +13,9 @@ const useOutsideClick = (closeAction: func, ignoreList: string[]) => {
     const outside_clickHandler = (e: globalThis.MouseEvent) => {
         e.preventDefault()
         const _t = e.target as HTMLElement
-        console.log(ignoreElements.current , _t)
+        console.log(ignoreElements.current, _t)
         const f = ignoreElements.current?.every(elem => !elem.contains(_t))
-        
+
         if (f) {
             console.log("true:", f)
             closeAction(false)
@@ -63,13 +63,13 @@ export default useOutsideClick
 
 
 export const useOutClicker = (closeFunction: func) => {
-    const content_ref = useRef<HTMLElement>(null)
 
-    const clickAction = (e: MouseEvent) => {
-        if (e.target != content_ref.current && !content_ref.current?.contains(e.currentTarget)) {
+    const clickAction = (e: MouseEvent, ignoreElement: Element | undefined) => {
+        const _t = e.target as HTMLElement
+        if (_t != ignoreElement && !ignoreElement?.contains(_t)) {
             closeFunction(false)
         }
     }
-    return [content_ref, clickAction]
+    return clickAction
 
 }

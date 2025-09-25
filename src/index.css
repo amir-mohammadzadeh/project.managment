@@ -44,6 +44,7 @@
 
   --shadow-1: 0 5px 16px 1px #00000030;
   --shadow-color-1: #00000030;
+  --shadow-color-2: #00000030;
 
   --theme-btn-color: #d2d20a;
   ;
@@ -99,6 +100,7 @@
   --btn-shadow: ;
   --btn-shadow-inset: inset 0 0 8px 0px #000000bf;
   --shadow-color-1: #00000030;
+  --shadow-color-2: #ffffff30;
 
   --option-btn: #94a3b8;
   --theme-btn-color: #a0a0a0;
@@ -110,8 +112,6 @@
 :root {
   line-height: 1.5;
   font-weight: 400;
-
-  wcolor-scheme: light dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

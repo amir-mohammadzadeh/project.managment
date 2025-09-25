@@ -3,10 +3,14 @@ import { Link } from 'react-router-dom'
 import './Header.css' // => Code 01
 import { ThemeSwitchButton } from '../ThemeSwitchButton/ThemeSwitchButton'
 
-const Header = () => {
+interface Prop {
+    className?: string | ""
+}
+
+const Header = ({ className }: Prop) => {
 
     return (<>
-        <header className="header_01">
+        <header className={`header_01 ${className || ""}`}>
             <div className="content_01">
                 <h1 className="m-0">
                     Project Managment

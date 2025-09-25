@@ -1,23 +1,27 @@
 @import url(./global/globalStyles.css);
 
-.main_content{
+.body-content{
     max-width: 95rem;
     margin-inline: auto;
+    height: 100dvh;
+    padding-bottom: .5rem;
     overflow: hidden;
-    display: flex;
-    height: 88dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "header header""navbar main";
     gap: 1rem;
 }
-.sidemenu_content{
-    background-coloru: aqua;
+.header_content{
+    grid-area: header;
+    width: 100%;
 }
-.page_content{
-    Lbackground-color: blueviolet;
-    flex-grow: 1;
-    dpadding: .5rem 1rem;
+.sidemenu_content{
+    grid-area: navbar;
+}
+.main_content{
+    grid-area: main;
     overflow-y: auto;
-    overflow-x: hidden;
-    height: 100%;
 }
 
 

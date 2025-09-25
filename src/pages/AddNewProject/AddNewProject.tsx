@@ -1,4 +1,4 @@
-import Input, { TextArea } from '../../components/Input/Input'
+import Input, { TextInput } from '../../components/Input/Input'
 import DatePicker from "react-multi-date-picker"
 import './AddNewProject.css' // => Code p3
 import persian from "react-date-object/calendars/persian"
@@ -65,7 +65,7 @@ const AddNewProject = () => {
 
           </div>
 
-          <TextArea label={"Discription"} placeHolder='About the project' className="disc-input_p3" onchage={inputChangeHandler} />
+          <TextInput label={"Discription"} placeHolder='About the project' className="disc-input_p3" onchage={inputChangeHandler} />
 
 
         </form>

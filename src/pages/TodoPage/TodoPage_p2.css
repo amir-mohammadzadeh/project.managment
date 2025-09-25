@@ -3,22 +3,15 @@
     height: 100%;
     display: flex;
     gap: 1rem;
-    padding: 1rem;
+    padding: 1rem 1rem .25rem 1rem;
 }
 
 .todo-content_p2 {
     position: relative;
     flex-grow: 1;
     height: 100%;
-}
-
-.todo-list_p2 {
-    padding: .5rem;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-    overflow-y: auto;
+    transition: filter .3s;
+    z-index: 1;
 }
 
 .todo-grid_p2 {
@@ -62,15 +55,25 @@
         padding-inline: 1rem 1.75rem;
         grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
     }
+/*
+    .page-content_p2{
+        flex-direction: column-reverse;
+        height: auto;
+    }*/
 
-    .project-info_p2 {
+    .page-content_p2{
+        gap: 0;
+    }
+
+    .project-info_p2{
         position: absolute;
         top: 0;
         right: 0;
+        width: 0;
         height: 100%;
-        z-index: 20;
-        transition: .3s;
-        transform: translateX(120%);
+        background-color: transparent;
+        z-index: 2;
+        transition: backdrop-filter .3s ;
     }
 }
 

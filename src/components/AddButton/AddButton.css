@@ -5,7 +5,7 @@
     --color: var(--primary);
     position: absolute;
     bottom: var(--pos-y);
-    right: var(--pos-x);
+    left: var(--pos-x);
     background-color: var(--card-bg-1);
     width: var(--card-size);
     height: var(--card-size);
@@ -149,7 +149,7 @@
 
 .sub-btn_17 label {
     background-color: var(--card-bg-2);
-    box-shadow: 3px 2px 5px 0 var(--shadow-color-1);
+    box-shadow: 3px 2px 5px 0px var(--shadow-color-2);
     padding-inline-end: .25rem;
     border-radius: 0 .5rem .5rem 0;
     width: 100%;
@@ -241,7 +241,7 @@
 @keyframes card_openup_17 {
     0% {
         bottom: 1.5rem;
-        right: 0rem;
+        left: 0rem;
         width: 3rem;
         height: 3rem;
         transform: rotate(0);
@@ -251,14 +251,14 @@
         width: 3rem;
         height: 3rem;
         bottom: calc(50vh - (3rem / 2));
-        right: calc(50% - (3rem / 2));
+        left: calc(50% - (3rem / 2));
         transform: rotate(270deg);
     }
 
     41%,
     60% {
         bottom: calc(50vh - (3.1rem / 2));
-        right: calc(50% - (3.1rem / 2));
+        left: calc(50% - (3.1rem / 2));
         width: 3.1rem;
         height: 3.1rem;
     }
@@ -267,7 +267,7 @@
         width: 20rem;
         height: 20rem;
         bottom: calc(50vh - (20rem / 2));
-        right: calc(50% - (20rem / 2));
+        left: calc(50% - (20rem / 2));
         transform: rotate(360deg);
     }
 }
@@ -279,7 +279,7 @@
         width: 20rem;
         height: 20rem;
         bottom: calc(50vh - (20rem / 2));
-        right: calc(50% - (20rem / 2));
+        left: calc(50% - (20rem / 2));
         transform: rotate(360deg);
     }
     
@@ -287,7 +287,7 @@
     --color: var(--green);
         
         bottom: calc(50vh - (3rem / 2));
-        right: calc(50% - (3rem / 2));
+        left: calc(50% - (3rem / 2));
         width: 3rem;
         height: 3rem;
         transform: rotate(180deg);
@@ -297,7 +297,7 @@
     100% {
     --color: var(--primary);
         bottom: 1.5rem;
-        right: 0rem;
+        left: 0rem;
         width: 3rem;
         height: 3rem;
         transform: rotate(0);
