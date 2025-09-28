@@ -1,28 +1,31 @@
-import { useRef, useState, type CSSProperties, type MouseEvent } from 'react'
-import CardContent from './FrontSide'
+import { useRef, type CSSProperties } from 'react'
+import NoteCard from './FrontSide'
 import EditCard from './BackSide'
 import './ToDoCard.css' // => Code 15 & Code 16
+import type { Notes } from '../../global/interfaces'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../Redux/store'
 
 
 interface Prop {
-  id: number,
-  theme: string[],
+  className?: string,
+  todoInfo: Notes,
+  previewMode?: boolean | false,
+  onPreview?: (id: number, points: DOMRect | undefined) => void
 }
 
 
 
-const ToDoCard = ({ theme, id }: Prop) => {
-
+const ToDoCard = ({ className, todoInfo, onPreview, previewMode }: Prop) => {
+  const { themeId, noteId } = todoInfo;
+  const THEME = useSelector((state: RootState) => state._theme)
   const cardContent = useRef<HTMLDivElement>(null)
-  const [isDone, setIsDone] = useState(false);
-  const [isPin, setIsPin] = useState(false);
 
 
   const cardStyles = {
-    "--color-dark": theme[2],
-    "--color-light": theme[1],
-    "--shadow": theme[0],
-    order: isPin ? -1 : 'unset',
+    "--color-dark": THEME.find(i => i.id == themeId)?.darkColor,
+    "--color-light": THEME.find(i => i.id == themeId)?.lightColor,
+    "--shadow": THEME.find(i => i.id == themeId)?.shadowColor,
   }
 
 
@@ -30,7 +33,10 @@ const ToDoCard = ({ theme, id }: Prop) => {
 
     switch (actionName) {
       case "DONE": setCardToDone(arg[0])  // setCardToDone(arg[0])
-
+        break
+      case "PREVIEW":
+        //console.log(cardContent.current?.getClientRects()[0])
+        if (onPreview) onPreview(noteId, cardContent.current?.getClientRects()[0])
         break
       case "REMAIND":
 
@@ -50,26 +56,23 @@ const ToDoCard = ({ theme, id }: Prop) => {
 
 
   const setCardToDone = (status: boolean) => {
-    if(status){
+    if (status && !previewMode) {
       cardContent.current?.classList.add("card-done_15")
-      setTimeout(()=>{
+      setTimeout(() => {
         cardContent.current?.classList.remove("card-done_15")
       }, 1500)
     }
   }
 
 
-
   return (
-    <div className={`card_15 un-selecte`}
+    <div className={`card_15 un-selecte ${className || ""}`}
       ref={cardContent}
       style={cardStyles as CSSProperties}
-      onDoubleClick={() => setIsDone(!isDone)}
     >
-
       <div className="flip_container flip_action-">
 
-        <CardContent onAction={cardActionsHandler} cardID={id} />
+        <NoteCard onAction={cardActionsHandler} {...todoInfo} previewMode={previewMode} />
         <EditCard id={2} text='Lorem ipsum dolor sit amet consectetur adipisicing elit.' />
 
       </div>
@@ -79,73 +82,3 @@ const ToDoCard = ({ theme, id }: Prop) => {
 }
 
 export default ToDoCard
-
-
-const THEME = [
-  {
-    id: 1,
-    shadowColor: "#fcb0ab",
-    lightColor: "#ed0000",
-    darkColor: "#ed0000"
-  },
-  {
-    id: 2,
-    shadowColor: "#fcd4ab",
-    lightColor: "#f41304",
-    darkColor: "#f41304"
-  },
-  {
-    id: 3,
-    shadowColor: "#fcfbab",
-    lightColor: "#8f8d00",
-    darkColor: "#e9e60c"
-  },
-  {
-    id: 4,
-    shadowColor: "#c7fcab",
-    lightColor: "#266e00",
-    darkColor: "#55e906"
-  },
-  {
-    id: 5,
-    shadowColor: "#abfccb",
-    lightColor: "#037b33",
-    darkColor: "#0cec66"
-  },
-  {
-    id: 6,
-    shadowColor: "#abfcf4",
-    lightColor: "#006b60",
-    darkColor: "#0af1d9"
-  },
-  {
-    id: 7,
-    shadowColor: "#abcbfc",
-    lightColor: "#003380",
-    darkColor: "#0d66ee"
-  },
-  {
-    id: 8,
-    shadowColor: "#beabfc",
-    lightColor: "#3203cc",
-    darkColor: "#a891f3"
-  },
-  {
-    id: 9,
-    shadowColor: "#e2abfc",
-    lightColor: "#7200a8",
-    darkColor: "#b54fe6"
-  },
-  {
-    id: 10,
-    shadowColor: "#fcabef",
-    lightColor: "#bf00a0",
-    darkColor: "#ef1dcd"
-  },
-  {
-    id: 11,
-    shadowColor: "#fcabc5",
-    lightColor: "#e7004a",
-    darkColor: "#f43b76"
-  }
-]

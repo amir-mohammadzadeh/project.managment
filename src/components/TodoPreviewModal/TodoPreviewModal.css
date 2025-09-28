@@ -1,0 +1,55 @@
+.modal-container_21 {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    transition: .3s;
+    z-index: 51;
+}
+
+.modal_21 {
+    --x: calc(50% - 17.5rem);
+    --y: calc(50% - 15rem);
+    --w: 35rem;
+    --h: 30rem;
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    height: var(--h);
+    transition: .3s cubic-bezier(0.2, 0.2, 0.3, 1.3);
+    z-index: 1;
+}
+
+.note-card_21 {
+    max-height: unset;
+    aspect-ratio: unset;
+    height: 100%;
+    padding: .75rem;
+    z-index: 3;
+}
+
+
+.close-btn_21 {
+    position: absolute;
+    width: 3.5rem;
+    height: 3.5rem;
+    top: -1.5rem;
+    right: -1.5rem;
+    border-radius: 50%;
+    background-color: var(--card-bg-1);
+    box-shadow: inset -3px 3px 8px 0 var(--shadow-color-2);
+    color: var(--red);
+    z-index: 3;
+    transition: .3s;
+    transform: scale(0) rotate(360deg);
+}
+
+.close-btn_21:hover {
+    cursor: pointer;
+    box-shadow: inset -3px 3px 8px -2px var(--red-50);
+}
+
+.show-btn_21 {
+    transition: .3s .3s;
+    transform: unset;
+}

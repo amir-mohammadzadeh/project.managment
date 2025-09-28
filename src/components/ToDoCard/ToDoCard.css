@@ -11,7 +11,7 @@
     overflow: hidden;
 }
 
-.card_15::after{
+.card_15::after {
     content: '';
     position: absolute;
     top: 0;
@@ -79,7 +79,18 @@
     color: var(--text);
     font-size: 1.065rem;
     transition: .3s;
+    padding-inline: 1rem;
 }
+
+.text-collapse_15 {
+    padding-inline: .25rem;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+}
+
 
 .complet-img_15 {
     position: absolute;
@@ -99,42 +110,55 @@
 }
 
 @keyframes card-completed_dark {
-    0%{
+    0% {
         opacity: 0;
         scale: 3;
     }
-    0%,50%{
+
+    0%,
+    50% {
         background-color: #0000001b;
         backdrop-filter: blur(0px);
     }
-    50%{
+
+    50% {
         opacity: .3;
     }
-    50%,100%{
+
+    50%,
+    100% {
         scale: 1;
     }
-    100%{
+
+    100% {
         backdrop-filter: blur(1px);
         background-color: #00000050;
         opacity: 1;
     }
 }
+
 @keyframes card-completed_light {
-    0%{
+    0% {
         opacity: 0;
         scale: 3;
     }
-    0%,50%{
+
+    0%,
+    50% {
         background-color: #ffffff1b;
         backdrop-filter: blur(0px);
     }
-    50%{
+
+    50% {
         opacity: .3;
     }
-    50%,100%{
+
+    50%,
+    100% {
         scale: 1;
     }
-    100%{
+
+    100% {
         backdrop-filter: blur(1px);
         background-color: #ffffff50;
         opacity: 1;
@@ -164,7 +188,7 @@
 .active_btn_15 {
     background-color: var(--color-light);
     opacity: .7;
-    color: var(--white);
+    color: var(--white) !important;
 }
 
 
@@ -177,7 +201,6 @@
     opacity: 1;
     transform: scale(1.1);
 }
-
 
 .card_15:hover .note_15 {
     color: var(--text);
@@ -335,67 +358,22 @@
 }
 
 /*=========== Front card COMPLETED in dark mode ==========*/
-:root[theme="dark"] .done_15{
-    background-color: var(--card-bg-1) ;
-    box-shadow: var(--card-shadow) ;
+:root[theme="dark"] .done_15 {
+    background-color: var(--card-bg-1);
+    box-shadow: var(--card-shadow);
 }
 
-
-
-.card-done_15::after{ 
+.card-done_15::after {
     width: 106%;
     height: 200%;
     transition: transform 1s .4s;
     transform: translateY(-45%);
 }
 
-@keyframes testttt {
-    from{
-        background: linear-gradient(0deg,var(--body-background) -200%, transparent 100%);
-    }
-    to{
-        background: linear-gradient(0deg,var(--body-background) 100%, transparent 100%);
-    }
-}
-
-/***********************************************/
-.tess {
-    --y: 120vh;
-    animation: .5s testing forwards;
-    z-index: 2;
-}
-
-.tess:nth-child(3n-2) {
-    --x: 35vw;
-}
-
-.tess:nth-child(3n-1) {
-    --x: 15vw;
-}
-
-.tess:nth-child(3n) {
-    --x: 0;
-}
-
-@keyframes testing {
-    0% {
-        transform: scale(1) translate(0, 0);
-        opacity: 1;
-    }
-
-    25% {
-        opacity: .7;
-
-    }
-
-    100% {
-        transform: scale(.8) translate(var(--x), var(--y));
-        opacity: 0;
-    }
-}
 
 @media screen and (max-width: 1080px) {
-    .card_15{
+    .card_15 {
         padding: 1rem;
+        height: 20rem
     }
 }

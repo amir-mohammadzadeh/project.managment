@@ -58,12 +58,7 @@
         padding-inline: 1rem 1.75rem;
         grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
     }
-/*
-    .page-content_p2{
-        flex-direction: column-reverse;
-        height: auto;
-    }*/
-
+    
     .page-content_p2{
         gap: 0;
     }
@@ -83,14 +78,8 @@
 
 @media screen and (max-width: 1080px) {
     .todo-grid_p2 {
-        gap: 2rem 0;
-        justify-content: space-evenly;
-        grid-template-columns: repeat(2, 20rem);
-    }
-}
-
-@media screen and (max-width: 980px) {
-    .todo-grid_p2 {
         gap: 0;
+        justify-content: space-evenly;
+        grid-template-columns: repeat(2, 1fr);
     }
 }

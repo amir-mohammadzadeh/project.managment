@@ -7,7 +7,7 @@ import './TodoPage_p2.css' // => Code p2
 
 
 const TodoPage = () => {
-  const todo_content = useRef<HTMLDivElement>(null);
+  const todo_content = useRef<HTMLDivElement | any>(null);
   const clickAction = useOutClicker(closeDetiles)
 
   function closeDetiles() {

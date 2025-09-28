@@ -64,7 +64,7 @@ export default useOutsideClick
 
 export const useOutClicker = (closeFunction: func) => {
 
-    const clickAction = (e: MouseEvent, ignoreElement: Element | undefined) => {
+    const clickAction = (e: MouseEvent, ignoreElement: HTMLElement | null) => {
         const _t = e.target as HTMLElement
         if (_t != ignoreElement && !ignoreElement?.contains(_t)) {
             closeFunction(false)

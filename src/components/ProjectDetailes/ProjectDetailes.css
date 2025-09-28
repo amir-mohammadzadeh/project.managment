@@ -93,15 +93,16 @@
 
 @media screen and (max-width: 1400px) {
     .detailes_14 {
-        --transform: calc(100% + .25rem);
+        --transform: calc(100% + .2rem);
         position: absolute;
-        right: 0;
-        top: 0;
-        height: 100%;
+        right: 1%;
+        top: 1%;
+        height: 98%;
         max-width: 22rem;
         border: 0;
-        box-shadow: -3px 0 8px 0 var(--shadow-color-2);
-        background-color: var(--body-background);
+        border-radius: 1rem;
+        box-shadow: var(--card-shadow);
+        background-color: var(--card-bg-1);
         transform: translateX(var(--transform));
         transition: .3s ease-in-out;
         z-index: 5;

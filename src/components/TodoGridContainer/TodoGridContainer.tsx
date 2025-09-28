@@ -1,103 +1,135 @@
-import { useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import ToDoCard from '../ToDoCard/ToDoCard';
+import TodoPreviewModal from '../TodoPreviewModal/TodoPreviewModal';
+import DATA from "../../assets/data.json"
+import { useDispatch, useSelector } from 'react-redux';
+import type { RootState } from '../../Redux/store';
+import { useParams } from 'react-router';
+import { setTodoList } from '../../Redux/TodoRedux/TodoSlice';
+import type { Notes } from '../../global/interfaces';
 
 interface Prop {
     className?: string | ""
 }
 
-const TodoGridContainer = ({ className }: Prop) => {
-    const NOTES: number[] = Array.from(Array(10).keys())
-    const themeflag = useRef(THEME);
+interface Preview {
+    show: boolean,
+    cardInfo: Notes,
+    points: DOMRect | undefined
+}
 
+const TodoGridContainer = ({ className }: Prop) => {
+    const params = useParams()
+    const dispatch = useDispatch()
+    const [pending, setPending] = useState(true);
+    const [preview, setCardPreview] = useState<Preview | null>(null);
     const content = useRef<HTMLDivElement>(null);
 
-    const setCardTheme = () => {
-        if (themeflag.current.length == 0) themeflag.current = THEME;
-        const _idx = Math.floor(Math.random() * THEME.length)
-        const _ct = THEME[_idx]
-        themeflag.current = themeflag.current.filter(i => i.id != _ct.id)
-        return [_ct.shadowColor, _ct.lightColor, _ct.darkColor]
 
+    const t = useSelector((state: RootState) => state._theme)
+    const notes = useSelector((state: RootState) => state._notes)
+
+    useEffect(() => {
+        todoListGenrator(getData(1), true)
+    }, [])
+
+    /*
+    useEffect(() => {
+        todoListGenrator(notes, false)
+    }, [notes])
+    */
+
+    ///____________ Get Data from Servar ________________///
+    const getData = (id: number) => {
+        return DATA.notes.filter(i => i.projectID == id).reverse()
     }
-    return (
+
+    ///_________ Create and set list of Todos ____________///
+    const todoListGenrator = (firstData: Notes[], addTheme: boolean) => {
+        if (firstData.length == 0) {
+            dispatch(setTodoList([]))
+            setPending(false)
+            return;
+        }
+        const [pin, todo, done] = [
+            firstData.filter(i => i.isPinned && !i.isDone),
+            firstData.filter(i => !i.isDone && !i.isPinned),
+            firstData.filter(i => i.isDone)
+        ]
+        let newData = [...pin, ...todo, ...done];
+
+        if (addTheme) {
+            const themIdList = themeGenrator(firstData.length)
+            newData = newData.map((item, idx) => {
+                return { ...item, themeId: themIdList[idx] }
+            })
+        }
+
+        dispatch(setTodoList(newData))
+        setPending(false)
+    }
+
+    ///_______ Create and return list of Themeids __________///
+    const themeGenrator = (size: number) => {
+        let copy = t.map(i => i.id);
+        let idList = [] as number[];
+
+        while (idList.length < size) {
+            if (copy.length < 1) { copy = t.map(i => i.id); }
+            let idx = Math.floor(Math.random() * copy.length)
+            let item = copy[idx]
+            if (item != idList[idList.length]) {
+                copy.splice(idx, 1)
+                idList.push(item)
+            }
+
+        }
+
+        return idList;
+
+        //console.log(idList)
+    }
+
+    const previewCard = (cardId: number, points: DOMRect | undefined) => {
+        const note = notes.find(i => i.noteId == cardId)!
+        setCardPreview({
+            show: true,
+            cardInfo: note,
+            points: points
+        })
+    }
+    const closePreview = () => {
+        setCardPreview(null)
+    }
+
+    const NotesCotent = useMemo(() => {
+        return notes.map(note =>
+            <ToDoCard key={note.noteId} todoInfo={note} onPreview={previewCard} />
+        )
+    }, [notes])
+
+
+    return (<>
         <div ref={content} className={className}>
 
-            {NOTES.map(note =>
-                <ToDoCard key={note} id={note + 1} theme={setCardTheme()} />
-            )}
+            {pending &&
+                <div className="">
+                    Loading...
+                </div>
+            }
+
+            {!pending && NotesCotent}
+
+            {!pending && notes.length == 0 &&
+                <div className="">
+                    No Note....
+                </div>
+            }
 
         </div>
-    )
+        {preview?.show &&
+            <TodoPreviewModal cardInfo={preview.cardInfo} cardPoints={preview.points} onClose={closePreview} />
+        }
+    </>)
 }
 export default TodoGridContainer
-
-
-const THEME = [
-    {
-        id: 1,
-        shadowColor: "#fcb0ab",
-        lightColor: "#ed0000",
-        darkColor: "#ed0000"
-    },
-    {
-        id: 2,
-        shadowColor: "#ce666f",
-        lightColor: "#f41304",
-        darkColor: "#f41304"
-    },
-    {
-        id: 3,
-        shadowColor: "#fcfbab",
-        lightColor: "#8f8d00",
-        darkColor: "#e9e60c"
-    },
-    {
-        id: 4,
-        shadowColor: "#c7fcab",
-        lightColor: "#266e00",
-        darkColor: "#55e906"
-    },
-    {
-        id: 5,
-        shadowColor: "#abfccb",
-        lightColor: "#037b33",
-        darkColor: "#0cec66"
-    },
-    {
-        id: 6,
-        shadowColor: "#abfcf4",
-        lightColor: "#006b60",
-        darkColor: "#0af1d9"
-    },
-    {
-        id: 7,
-        shadowColor: "#abcbfc",
-        lightColor: "#003380",
-        darkColor: "#0d66ee"
-    },
-    {
-        id: 8,
-        shadowColor: "#beabfc",
-        lightColor: "#3203cc",
-        darkColor: "#a891f3"
-    },
-    {
-        id: 9,
-        shadowColor: "#e2abfc",
-        lightColor: "#7200a8",
-        darkColor: "#b54fe6"
-    },
-    {
-        id: 10,
-        shadowColor: "#fcabef",
-        lightColor: "#bf00a0",
-        darkColor: "#ef1dcd"
-    },
-    {
-        id: 11,
-        shadowColor: "#fcabc5",
-        lightColor: "#e7004a",
-        darkColor: "#f43b76"
-    }
-]
-
