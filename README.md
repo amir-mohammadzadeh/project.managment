@@ -62,6 +62,7 @@ OptionsContent       05
 CheckBoxToggle       06
 Input                07
 ThemeSwitchButton    08
+DeleteModule         09
 PP.Header            10
 ProjectCard_A        11
 ProjectCard_B        12

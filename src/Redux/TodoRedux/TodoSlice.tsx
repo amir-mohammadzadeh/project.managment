@@ -16,13 +16,22 @@ export const todoSlice = createSlice({
             return [...state, action.payload]
         },
         deleteNote: (state, action) => {
-            return [...state, action.payload]
+            return state.filter(i => i.noteId != action.payload)
+        },
+        setTodoPin: (state, action) => {
+            return state.map(i =>
+                i.noteId == action.payload.id ? ({ ...i, isPinned: action.payload.value }) : i
+            )
+        },
+        setTodoDone: (state, action) => {
+            return state.map(i =>
+                i.noteId == action.payload.id ? ({ ...i, isDone: action.payload.value }) : i
+            )
         }
-
 
     },
 })
 
-export const { setTodoList } = todoSlice.actions;
+export const { setTodoList, setTodoPin, setTodoDone, deleteNote } = todoSlice.actions;
 
 export default todoSlice.reducer

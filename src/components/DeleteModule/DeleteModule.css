@@ -1,0 +1,102 @@
+.modal_conteainer {
+    position: fixed;
+    inset: 0;
+    background-color: #00000030;
+    backdrop-filter: blur(2px);
+    display: grid;
+    place-items: center;
+    z-index: 100;
+}
+
+.delete-card_09 {
+    width: 100%;
+    max-width: 28rem;
+    border-radius: .5rem;
+    padding-top: 1.5rem;
+    box-shadow: inset var(--card-shadow);
+    border-top: 5px solid var(--red);
+    background-color: var(--card-bg-1);
+    display: grid;
+    gap: 1rem .5rem;
+    grid-template-areas: "icon body" "footer footer";
+    animation: .5s delete-modal_09 forwards;
+}
+
+.icon_09 {
+    grid-area: icon;
+    color: var(--red);
+    min-width: 4rem;
+}
+
+.body_09 {
+    grid-area: body;
+}
+
+.buttons_09 {
+    grid-area: footer;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 1rem;
+    padding: 1rem;
+    border-top: 1px solid var(--line-1);
+}
+
+.delete-btn_09 {
+    --bg: #ec0a46;
+    --hover-bg: #e00c48;
+    --shadow: 2px 2px 2px 0 #3a0101b0, -3px -3px 5px 0 #e66a6a66;
+    --hover-shadow: 2px 2px 5px 0 #00000085, -3px -3px 6px 0 #f07070b0;
+    color: var(--btn-text);
+    background-color: var(--bg);
+    box-shadow: var(--shadow);
+}
+
+.delete-btn_09:hover {
+    background-color: var(--hover-bg);
+    transform: translateY(-1px);
+    box-shadow: var(--hover-shadow);
+}
+
+
+.cancel-btn_09 {
+    color: var(--btn-text-2);
+    background-color: var(--card-bg-2);
+    box-shadow:
+        2px 2px 8px 0 #00000050,
+        -2px -2px 8px 0 #ffffff20;
+    border: 1px solid transparent;
+}
+
+.cancel-btn_09:hover {
+    color: #f70948;
+    border-color: var(--red-50);
+    transform: translateY(-1px);
+    box-shadow:
+        2px 2px 5px 0 #00000010,
+        -1px -1px 5px 0 #ffffff10;
+}
+
+@keyframes delete-modal_09 {
+    from {
+        opacity: 0;
+        transform: translateY(2rem) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/*_______ D A R K - M O D E _________*/
+:root[them="dark"] .delete-btn_09 {
+    --bg: #c00c3d;
+    --hover-bg: #a00732;
+    --shadow: 3px 3px 8px 0 #00000060, -3px -3px 8px 0 #7e7d7d60;
+    --hover-shadow: 2px 2px 5px 0 #00000080, -2px -2px 5px 0 #7e7d7d80;
+}
+
+:root[theme="dark"] .cancel-btn_09:hover {
+    color: #d8466d;
+}

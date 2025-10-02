@@ -5,13 +5,13 @@ import { GiResize } from "react-icons/gi";
 import { FaBell } from "react-icons/fa6";
 import CheckBoxToggle from "../CheckBoxToggle/CheckBoxToggle";
 import type { Notes } from "../../global/interfaces";
+import './FrontSide.css' // => Code 15
+import type { TodoActionFunc } from "./ToDoCard";
 
 interface Prop {
-  onAction: (actionName: string, ...arg: any) => void,
+  onAction: TodoActionFunc,
   previewMode?: boolean | false,
 }
-
-
 
 const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId, text }: Prop & Notes) => {
   const DONE_IMAGE = "/Media/check7.svg";
@@ -19,13 +19,27 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
   const BORDER_IMAGE = "/Media/bor2.webp";
   const cardContent = useRef<HTMLDivElement | null>(null)
 
-  const isDoneHandler = (_s: boolean) => {
-    onAction("DONE", _s)
+
+  const isDoneHandler = async (_s: boolean) => {
+    const card = cardContent.current?.parentElement?.parentElement;
+    const _opt = { id: noteId, status: _s };
+    if (_s && !previewMode) {
+
+      card?.classList.add("card-done_15")
+      setTimeout(() => {
+        onAction("DONE", _opt)
+        card?.classList.remove("card-done_15")
+      }, 1500)
+
+    } else onAction("DONE", _opt)
   }
 
   const cardPinHandler = (e: MouseEvent<HTMLDivElement>) => {
     e.currentTarget.classList.toggle("active_btn_15")
-    onAction("PIN")
+    onAction("PIN", {
+      id: noteId,
+      status: !isPinned
+    })
   }
 
   const cardEditHandler = () => {
@@ -39,13 +53,13 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
   }
 
   const cardDeleteHandler = () => {
-    onAction("DELETE")
+    onAction("DELETE", { id: noteId })
   }
 
   const previewCardhandler = () => {
-    onAction("PREVIEW")
+    const card = cardContent.current?.parentElement?.parentElement
+    onAction("PREVIEW", { id: noteId, cardPoints: card?.getClientRects()[0] })
   }
-
 
 
   return (
@@ -60,8 +74,6 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
           <div className="img-mask" style={{ "--mask-img": `url(${DONE_IMAGE_2})` } as CSSProperties} />
         </div>
       }
-
-
 
       <div className="header_15">
         <div className="date_15 font-md">
@@ -91,7 +103,7 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
               <BsFillPinAngleFill size={18} /> : <BsPin size={18} />
             }
           </div>
-          <div className="icon footer-btn_15" onClick={cardRemianderHandler}>
+          <div className="icon footer-btn_15" onClick={cardRemianderHandler} hidden>
             <FaBell size={18} />
           </div>
           {!previewMode &&

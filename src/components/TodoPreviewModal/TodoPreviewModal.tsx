@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Notes } from '../../global/interfaces'
-import ToDoCard from '../ToDoCard/ToDoCard'
+import ToDoCard, { type TodoActionFunc } from '../ToDoCard/ToDoCard'
 import './TodoPreviewModal.css' // => Code 21
 import { IoClose } from 'react-icons/io5'
 import { useOutClicker } from '../../Hook/useOutsideClick'
@@ -8,11 +8,11 @@ import { useOutClicker } from '../../Hook/useOutsideClick'
 interface Prop {
   cardPoints: DOMRect | undefined,
   cardInfo: Notes,
-  onClose: () => void
-
+  onClose: () => void,
+  todoHandler: TodoActionFunc
 }
 
-const TodoPreviewModal = ({ cardPoints, cardInfo, onClose }: Prop) => {
+const TodoPreviewModal = ({ cardPoints, cardInfo, onClose, todoHandler }: Prop) => {
   const modal_ref = useRef<HTMLElement | any>(null)
   const close_btn = useRef<HTMLDivElement>(null)
   const clickAction = useOutClicker(closeModalHandler)
@@ -45,11 +45,10 @@ const TodoPreviewModal = ({ cardPoints, cardInfo, onClose }: Prop) => {
   }
 
 
-
   return (
     <div className="modal-container_21" onClick={ev => clickAction(ev, modal_ref.current)}>
       <div ref={modal_ref} className="modal_21" style={styles}>
-        <ToDoCard todoInfo={cardInfo} className="note-card_21" previewMode={true} />
+        <ToDoCard todoInfo={cardInfo} className="note-card_21" previewMode={true} onCardAction={todoHandler} />
 
         <div ref={close_btn} className="close-btn_21 icon-center" onClick={closeModalHandler}>
           <span className="icon">
