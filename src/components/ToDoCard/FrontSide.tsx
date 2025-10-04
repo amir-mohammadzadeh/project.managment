@@ -5,8 +5,8 @@ import { GiResize } from "react-icons/gi";
 import { FaBell } from "react-icons/fa6";
 import CheckBoxToggle from "../CheckBoxToggle/CheckBoxToggle";
 import type { Notes } from "../../global/interfaces";
-import './FrontSide.css' // => Code 15
 import type { TodoActionFunc } from "./ToDoCard";
+import './FrontSide.css' // => Code 15
 
 interface Prop {
   onAction: TodoActionFunc,
@@ -35,6 +35,7 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
   }
 
   const cardPinHandler = (e: MouseEvent<HTMLDivElement>) => {
+    if (isDone) return;
     e.currentTarget.classList.toggle("active_btn_15")
     onAction("PIN", {
       id: noteId,
@@ -43,6 +44,7 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
   }
 
   const cardEditHandler = () => {
+    if (isDone) return;
     cardContent.current?.parentElement?.classList.add("flip_action")
     onAction("EDIT")
   }
@@ -63,7 +65,7 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
 
 
   return (
-    <div ref={cardContent} className={`card-front_15 ${isDone ? "done_15" : ""} flip_card`}>
+    <div ref={cardContent} id={`noteCard_${noteId}`} className={`card-front_15 ${isDone ? "done_15" : ""} flip_card`}>
 
       <div className="border_15">
         <div className="img-mask" style={{ "--mask-img": `url(${BORDER_IMAGE})` } as CSSProperties} />

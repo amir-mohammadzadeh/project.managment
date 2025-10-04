@@ -16,7 +16,7 @@
     left: var(--x);
     width: var(--w);
     height: var(--h);
-    transition: .3s cubic-bezier(0.2, 0.2, 0.3, 1.3);
+    transition: .3s;
     z-index: 1;
 }
 
@@ -49,7 +49,20 @@
     box-shadow: inset -3px 3px 8px -2px var(--red-50);
 }
 
-.show-btn_21 {
+/*________ At Start __________*/
+.start_21 {
+    backdrop-filter: blur(3px);
+}
+
+.start_21 .modal_21 {
+    --x: calc(50% - 17.5rem) !important;
+    --y: calc(50% - 15rem) !important;
+    --w: 35rem !important;
+    --h: 30rem !important;
+    transition-timing-function:  cubic-bezier(0.2, 0.2, 0.3, 1.3);
+}
+
+.start_21 .close-btn_21{
     transition: .3s .3s;
     transform: unset;
 }

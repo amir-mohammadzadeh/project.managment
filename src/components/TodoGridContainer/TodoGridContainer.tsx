@@ -1,83 +1,65 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import ToDoCard from '../ToDoCard/ToDoCard';
-import TodoPreviewModal from '../TodoPreviewModal/TodoPreviewModal';
-import DATA from "../../assets/data.json"
+//import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import type { RootState } from '../../Redux/store';
-import { useParams } from 'react-router';
 import { deleteNote, setTodoDone, setTodoList, setTodoPin } from '../../Redux/TodoRedux/TodoSlice';
 import type { Notes } from '../../global/interfaces';
+import type { RootState } from '../../Redux/store';
+import ToDoCard from '../ToDoCard/ToDoCard';
+import TodoPreviewModal from '../TodoPreviewModal/TodoPreviewModal';
 import DeleteModule from '../DeleteModule/DeleteModule';
+import DATA from "../../assets/data.json"
 
 interface Prop {
     className?: string | ""
 }
 
-interface Preview {
-    show: boolean,
-    cardInfo: Notes,
-    points: DOMRect | undefined
+export type PreviewModal = {
+    open?: boolean,
+    cardID?: number,
+    points?: DOMRect | undefined
 }
 
 const TodoGridContainer = ({ className }: Prop) => {
-    const params = useParams()
+    //const params = useParams()
     const dispatch = useDispatch()
     const [pending, setPending] = useState(true);
     const [deleteCard, setDeleteCard] = useState({ show: false, id: null });
-    const [preview, setCardPreview] = useState<Preview | null>(null);
+    const [preview, setCardPreview] = useState<PreviewModal | null>(null);
     const content = useRef<HTMLDivElement>(null);
-    const actionFlag = useRef<boolean>(false)
 
     const THEME = useSelector((state: RootState) => state._theme)
     const notes = useSelector((state: RootState) => state._notes)
 
     useEffect(() => {
-        deleteCard.show ?
+        (deleteCard.show || preview?.open) ?
             content.current?.parentElement?.style.setProperty("z-index", "unset") :
             content.current?.parentElement?.style.removeProperty("z-index");
-    }, [deleteCard])
+    }, [deleteCard, preview])
 
     useEffect(() => {
-        todoListGenrator(getData(1), true)
+        todoListGenrator(getData(1))
     }, [])
 
-
     useEffect(() => {
-        if (actionFlag.current) {
-            actionFlag.current = false;
-            todoListGenrator(notes, false)
-        }
+        if (preview?.open) togglePreviewCardToDone()
     }, [notes])
 
 
     ///____________ Get Data from Servar ________________///
     const getData = (id: number) => {
-        const _p = params.projectId;
+        //const _p = params.projectId;
         return DATA.notes.filter(i => i.projectID == id).reverse()
     }
 
     ///_________ Create and set list of Todos ____________///
-    const todoListGenrator = (firstData: Notes[], addTheme: boolean) => {
-        if (firstData.length == 0) {
-            dispatch(setTodoList([]))
-            setPending(false)
-            return;
-        }
-        const [pin, todo, done] = [
-            firstData.filter(i => i.isPinned && !i.isDone),
-            firstData.filter(i => !i.isDone && !i.isPinned),
-            firstData.filter(i => i.isDone)
-        ]
-        let newData = [...pin, ...todo, ...done];
+    const todoListGenrator = async (firstData: Notes[]) => {
+        setPending(true)
 
-        if (addTheme) {
-            const themIdList = themeGenrator(firstData.length)
-            newData = newData.map((item, idx) => {
-                return { ...item, themeId: themIdList[idx] }
-            })
+        const _lists = {
+            data: firstData,
+            themeIdList: themeGenrator(firstData.length)
         }
-
-        dispatch(setTodoList(newData))
+        dispatch(setTodoList(_lists))
         setPending(false)
     }
 
@@ -94,12 +76,9 @@ const TodoGridContainer = ({ className }: Prop) => {
                 copy.splice(idx, 1)
                 idList.push(item)
             }
-
         }
 
         return idList;
-
-        //console.log(idList)
     }
 
 
@@ -107,9 +86,7 @@ const TodoGridContainer = ({ className }: Prop) => {
 
         switch (actionName) {
             case "DONE":
-                actionFlag.current = true;
                 dispatch(setTodoDone({ id: options.id, value: options.status }))
-                //togglePreviewCardToDone()
                 break
             case "PREVIEW":
                 previewCard(options.id, options.cardPoints)
@@ -118,17 +95,14 @@ const TodoGridContainer = ({ className }: Prop) => {
 
                 break
             case "PIN":
-                actionFlag.current = true;
                 dispatch(setTodoPin({ id: options.id, value: options.status }))
                 break
             case "EDIT":
 
                 break
             case "DELETE":
-                actionFlag.current = true;
                 setDeleteCard({ show: true, id: options.id })
                 break
-
         }
     }
 
@@ -142,32 +116,27 @@ const TodoGridContainer = ({ className }: Prop) => {
 
     //- - - - - - Preview Handler - -  - - - -\\
     const previewCard = (cardId: number, points: DOMRect | undefined) => {
-        const y = content.current?.parentElement?.querySelector("#test_3")
-        console.log(y)
-        const note = notes.find(i => i.noteId == cardId)!
         setCardPreview({
-            show: true,
-            cardInfo: note,
+            open: true,
+            cardID: cardId,
             points: points
         })
     }
 
-    const closePreview = () => {
-        setCardPreview(null)
-    }
+    const closePreview = () => setCardPreview(null)
 
     const togglePreviewCardToDone = () => {
-        const _ni = { ...preview?.cardInfo, isDone: !preview?.cardInfo.isDone }
+        const id = preview?.cardID
+        const cardElement = content.current?.querySelector(`#noteCard_${id}`)
         setCardPreview({
-            show: true,
-            cardInfo: _ni,
-            points: preview?.points
-        } as Preview)
+            open: true,
+            cardID: id,
+            points: cardElement?.getClientRects()[0]
+        })
     }
 
     ///===========>   Todo List    <===========\\\
     const NotesCotent = useMemo(() => {
-        console.log("cards")
         return notes.map(note =>
             <ToDoCard key={note.noteId} todoInfo={note} onCardAction={cardActionsHandler} />
         )
@@ -191,10 +160,10 @@ const TodoGridContainer = ({ className }: Prop) => {
             }
 
         </div>
-        {preview?.show &&
+        {preview?.open &&
             <TodoPreviewModal
-                cardInfo={preview.cardInfo}
-                cardPoints={preview.points}
+                cardID={preview.cardID}
+                points={preview.points}
                 onClose={closePreview}
                 todoHandler={cardActionsHandler}
             />

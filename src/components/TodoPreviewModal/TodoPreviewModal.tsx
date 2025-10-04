@@ -1,49 +1,45 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
-import type { Notes } from '../../global/interfaces'
 import ToDoCard, { type TodoActionFunc } from '../ToDoCard/ToDoCard'
 import './TodoPreviewModal.css' // => Code 21
 import { IoClose } from 'react-icons/io5'
 import { useOutClicker } from '../../Hook/useOutsideClick'
+import type { PreviewModal } from '../TodoGridContainer/TodoGridContainer'
+import { useSelector } from 'react-redux'
+import type { RootState } from '../../Redux/store'
 
 interface Prop {
-  cardPoints: DOMRect | undefined,
-  cardInfo: Notes,
   onClose: () => void,
   todoHandler: TodoActionFunc
 }
 
-const TodoPreviewModal = ({ cardPoints, cardInfo, onClose, todoHandler }: Prop) => {
+const TodoPreviewModal = ({ cardID, points, onClose, todoHandler }: Prop & PreviewModal) => {
   const modal_ref = useRef<HTMLElement | any>(null)
   const close_btn = useRef<HTMLDivElement>(null)
+  const noteList = useSelector((state: RootState) => state._notes)
+  const cardInfo = noteList.find(n => n.noteId == cardID)!
+  
   const clickAction = useOutClicker(closeModalHandler)
 
-
   const styles = {
-    "--x": cardPoints?.x + "px",
-    "--y": cardPoints?.y + "px",
-    "--w": cardPoints?.width + "px",
-    "--h": cardPoints?.height + "px",
+    "--x": points?.x + "px",
+    "--y": points?.y + "px",
+    "--w": points?.width + "px",
+    "--h": points?.height + "px",
   } as CSSProperties
 
   useEffect(() => {
     setTimeout(() => {
-      modal_ref.current?.parentElement?.style.setProperty("backdrop-filter", "blur(2px)")
-      modal_ref.current?.removeAttribute("style")
-      close_btn.current?.classList.add("show-btn_21")
+      modal_ref.current?.parentElement?.classList.add("start_21")
     }, 10)
+
   }, [])
 
   function closeModalHandler() {
-    let y: any = JSON.stringify(styles)
-    y = y.replace(/[{}"]/g, "").replaceAll(",", ";")
-    modal_ref.current?.setAttribute("style", y)
-    modal_ref.current?.parentElement?.style.removeProperty("backdrop-filter")
-    close_btn.current?.classList.remove("show-btn_21")
+    modal_ref.current?.parentElement?.classList.remove("start_21")
     setTimeout(() => {
       onClose()
     }, 300)
   }
-
 
   return (
     <div className="modal-container_21" onClick={ev => clickAction(ev, modal_ref.current)}>
