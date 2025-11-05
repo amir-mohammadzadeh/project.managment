@@ -1,0 +1,57 @@
+.footer-button_f17 {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .5rem;
+    border-bottom: 0;
+    box-shadow: var(--btn-shadow-2);
+    transition: .2s;
+}
+
+.confirm_f17 {
+    --shadow-hover: -1px -1px 1px var(--green-50), 1px 1px 3px var(--green-50);
+    --text-hover: var(--green);
+}
+
+.cancel_f17 {
+    --shadow-hover: -1px -1px 1px var(--red-50), 1px 1px 3px var(--red-50);
+    --text-hover: var(--red);
+}
+
+.reset_f17 {
+    --shadow-hover: -1px -1px 1px var(--cyan-50), 1px 1px 3px var(--cyan-50);
+    --text-hover: var(--cyan);
+}
+
+.footer-button_f17:not(.disable_f17):hover {
+    color: var(--text-hover);
+    box-shadow: var(--shadow-hover)
+}
+
+.cancel_f17:hover .icon {
+    filter: drop-shadow(0 0 7px var(--red));
+}
+
+.confirm_f17:hover .icon {
+    filter: drop-shadow(0 0 7px var(--green));
+}
+
+.disable_f17 {
+    opacity: .2;
+    cursor: wait;
+}
+
+/*\_____ D A R K - M O D E _______/*/
+:root[theme="dark"] .confirm_f17 {
+    --shadow-hover: -1px -1px 1px #282c33, 1px 1px 3px var(--green-50);
+    --text-hover: var(--green);
+}
+
+:root[theme="dark"] .cancel_f17 {
+    --shadow-hover: -1px -1px 1px #282c33, 1px 1px 3px var(--red-50);
+    --text-hover: var(--red);
+}
+
+:root[theme="dark"] .reset_f17 {
+    --shadow-hover: -1px -1px 1px #282c33, 1px 1px 3px var(--cyan-50);
+    --text-hover: var(--cyan);
+}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 //import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteNote, setTodoDone, setTodoList, setTodoPin } from '../../Redux/TodoRedux/TodoSlice';
+import { deleteNote, editTodoNote, setTodoDone, setTodoList, setTodoPin } from '../../Redux/TodoRedux/TodoSlice';
 import type { Notes } from '../../global/interfaces';
 import type { RootState } from '../../Redux/store';
 import ToDoCard from '../ToDoCard/ToDoCard';
@@ -91,15 +91,15 @@ const TodoGridContainer = ({ className }: Prop) => {
             case "PREVIEW":
                 previewCard(options.id, options.cardPoints)
                 break
-            case "REMAIND":
-
-                break
+            //case "REMAIND":
+            //    Coming soon...
+            //    break
             case "PIN":
                 dispatch(setTodoPin({ id: options.id, value: options.status }))
                 break
             case "EDIT":
-
-                break
+                dispatch(editTodoNote({ ...options }))
+                return true;
             case "DELETE":
                 setDeleteCard({ show: true, id: options.id })
                 break

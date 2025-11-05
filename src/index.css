@@ -35,13 +35,18 @@
   --red: #F20C4B;
   --red-50: #F20C4B60;
   --red-100: #c80037;
+  --red-10: #f40b491a;
   --green: #0EDD00;
   --green-50: #14ed0c4d;
+  --cyan:#06b6d4 ;
+  --cyan-50:#06b5d460 ;
+
 
   --card-shadow: -1px -1px 2px 0px rgba(255, 255, 255, 0.3), 3px 2px 10px -1px rgba(2, 2, 20, 0.2);
   --card-shadow-2: -1px -1px 2px 0px rgba(255, 255, 255, 0.2), 2px 1px 6px -1px rgba(2, 2, 20, 0.2);
   --btn-shadow-inset: inset -2px -2px 8px 0px #65031f5e;
-
+  --btn-shadow-2: -2px -2px 4px #dddddd, 3px 3px 4px #f0f0f0;
+  
   --shadow-1: 0 5px 16px 1px #00000030;
   --shadow-color-1: #00000030;
   --shadow-color-2: #00000030;
@@ -89,15 +94,18 @@
   --red: #f30a29;
   --red-50: #F20C4B60;
   --red-100: #c80037;
+  --red-10: #f40b491a;
   --green: #17f806;
   --green-50: #17f8064d;
+  --cyan:#22d3ee ;
+  --cyan-50:#22d3ee5e ;
 
   --shadow-1: 0 5px 16px 1px #00000030;
   --card-shadow: -1px -1px 2px 0px rgba(255, 255, 255, 0.3), 2px 2px 8px 0 rgba(2, 2, 20, 0.3);
   --card-shadow-2: -1px -1px 2px 0px rgba(255, 255, 255, 0.3), 2px 2px 8px 0 rgba(2, 2, 20, 0.3);
   --card-shadow-inset: ;
   --shadow-3: ;
-  --btn-shadow: ;
+  --btn-shadow-2:-3px -3px 4px #282c33, 3px 3px 4px #404850; ;
   --btn-shadow-inset: inset 0 0 8px 0px #000000bf;
   --shadow-color-1: #00000030;
   --shadow-color-2: #ffffff30;

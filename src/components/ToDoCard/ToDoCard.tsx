@@ -20,7 +20,7 @@ interface ActionOptions {
   cardPoints: DOMRect
 }
 
-export type TodoActionFunc = (actionName: string, options?: ActionOptions | any) => void ;
+export type TodoActionFunc = (actionName: string, options?: ActionOptions | any) => void;
 
 const ToDoCard = ({ className, todoInfo, onCardAction, previewMode }: Prop) => {
   const { themeId } = todoInfo;
@@ -43,7 +43,7 @@ const ToDoCard = ({ className, todoInfo, onCardAction, previewMode }: Prop) => {
       <div className="flip_container flip_action-">
 
         <NoteCard onAction={onCardAction} {...todoInfo} previewMode={previewMode} />
-        <EditCard id={2} text='Lorem ipsum dolor sit amet consectetur adipisicing elit.' />
+        <EditCard noteID={todoInfo.noteId} onAction={onCardAction} text={todoInfo.text} />
 
       </div>
 

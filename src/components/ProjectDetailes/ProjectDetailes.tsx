@@ -55,7 +55,7 @@ const ProjectDetailes = ({  }: Prop) => {
                 </span>
             </div>
 
-            <div className="close-btn_14" onClick={closeDetiles}>
+            <div className="close-btn_14 icon-center" onClick={closeDetiles}>
                 <span className="icon">
                     <IoClose size={24} />
                 </span>

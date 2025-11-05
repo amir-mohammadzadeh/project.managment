@@ -36,13 +36,20 @@ export const todoSlice = createSlice({
             return sortingData(_list)
         },
         addNewNote: (state, action) => {
-            return [...state, action.payload]
+            const _list = [...state, action.payload]
+            return sortingData(_list)
+        },
+        editTodoNote: (state, action) => {
+            const _list = state.map(i =>
+                i.noteId == action.payload.id ? ({ ...i, text: action.payload.value }) : i
+            )
+            return sortingData(_list)
         },
 
     },
 })
 
-export const { setTodoList, setTodoPin, setTodoDone, deleteNote } = todoSlice.actions;
+export const { setTodoList, setTodoPin, setTodoDone, deleteNote, addNewNote, editTodoNote } = todoSlice.actions;
 
 export default todoSlice.reducer
 
