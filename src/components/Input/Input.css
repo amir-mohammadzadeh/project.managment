@@ -6,6 +6,7 @@
     height: max-content;
 }
 
+
 .input-box_07::before {
     content: '';
     position: absolute;
@@ -98,4 +99,12 @@
 .input-box_07 input:focus ~ label .letter_07 {
     transform: translateY(0);
     padding-inline: 1px;
+}
+
+.error_07 .letter_07{
+    color: var(--red) !important;
+}
+.error_07 textarea,
+.error_07 input{
+    border-color: var(--red);
 }

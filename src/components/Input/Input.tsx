@@ -1,22 +1,32 @@
-import React, { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type ChangeEventHandler, type InputHTMLAttributes, type MouseEvent } from 'react';
+import React, { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type ChangeEvent, type ChangeEventHandler, type InputHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 import './Input.css' // => Code 07
 
+export interface InputHandleRef {
+    clear: () => void,
+    focus: () => void,
+    changeValue: (payload: string) => void
+}
 
 interface Prop {
     className?: string | "",
     label?: string | null,
     type?: string | "text",
+    name?: string | "",
     defaultValue?: string | number,
-    onchage: (payload: string) => void,
+    onchage: ChangeFunc,
     readOnly?: boolean | false,
     placeHolder?: string | "",
+    error?: string,
 }
 
+export type ChangeFunc = (
+    payload: string,
+    ev?: ChangeEvent<HTMLInputElement> | undefined,
+) => void
 
-
-const Input = ({ className, label, defaultValue, type, onchage, readOnly, placeHolder }: Prop) => {
+const Input = forwardRef<InputHandleRef, Prop>(({ className, label, name, defaultValue, type, onchage, readOnly, error, placeHolder }: Prop, ref) => {
     const id = useId()
-
+    const input_ref = useRef<HTMLInputElement>(null)
     const [value, setValue] = useState<string | number | undefined>(defaultValue || "");
     const LABEL = useRef<string | null>(label)
 
@@ -28,18 +38,35 @@ const Input = ({ className, label, defaultValue, type, onchage, readOnly, placeH
 
     useEffect(() => {
         setValue(defaultValue)
-    }, [])
+    }, [defaultValue])
+
+    useImperativeHandle(ref, () => ({
+        clear() {
+            setValue("")
+        },
+        focus() {
+            input_ref.current?.focus()
+        },
+        changeValue(payload) {
+            setValue(payload)
+        }
+    }))
 
     const onChangeHandler = (e: ChangeEvent<HTMLInputElement>) => {
         const _v = e.currentTarget.value;
         if (type == "number") {
             if (Number(_v) || _v == "") {
                 setValue(_v)
-                onchage(_v)
+                onchage(_v, e)
             } else return
         } else {
+            if (error) {
+                _v ?
+                    e.currentTarget.parentElement?.classList.remove("error_07") :
+                    e.currentTarget.parentElement?.classList.add("error_07");
+            }
             setValue(_v)
-            onchage(_v)
+            onchage(_v, e)
         }
     }
 
@@ -47,8 +74,18 @@ const Input = ({ className, label, defaultValue, type, onchage, readOnly, placeH
 
 
     return (
-        <div className={`input-box_07 ${className || ""}`}>
-            <input type={type || "text"} dir='auto' id={"input" + id} placeholder={placeHolder} readOnly={readOnly} value={value} onChange={onChangeHandler} />
+        <div className={`input-box_07 ${className || ""} ${error ? "error_07" : ""}`} title={error ? error : ""}>
+            <input
+                type={type || "text"}
+                name={name}
+                dir='auto'
+                id={"input" + id}
+                placeholder={placeHolder}
+                readOnly={readOnly}
+                value={value || ""}
+                onChange={onChangeHandler}
+            />
+
             <label htmlFor={"input" + id}>
                 {useMemo(() => {
                     return LABEL.current?.split('').map((l, idx) =>
@@ -62,13 +99,16 @@ const Input = ({ className, label, defaultValue, type, onchage, readOnly, placeH
                     )
                 }, [LABEL])}
             </label>
+
         </div>
     )
-}
+})
+
 export default Input
 
-export const TextInput = ({ className, label, defaultValue, onchage, placeHolder, readOnly }: Prop) => {
+export const TextInput = forwardRef<InputHandleRef, Prop>(({ className, name, label, defaultValue, onchage, placeHolder, readOnly, error }, ref) => {
     const id = useId()
+    const textArea_ref = useRef<HTMLInputElement>(null)
     const [value, setValue] = useState<string | number | undefined>(defaultValue || "");
     const LABEL = useRef<string | null>(label)
 
@@ -81,19 +121,44 @@ export const TextInput = ({ className, label, defaultValue, onchage, placeHolder
 
     useEffect(() => {
         setValue(defaultValue)
-    }, [])
+    }, [defaultValue])
 
     const onChangeHandler = (e: ChangeEvent<HTMLTextAreaElement>) => {
+        if (error) {
+            e.currentTarget.value ?
+                e.currentTarget.parentElement?.classList.remove("error_07") :
+                e.currentTarget.parentElement?.classList.add("error_07");
+        }
         setValue(e.currentTarget.value)
         onchage(e.currentTarget.value)
     }
 
-
+    useImperativeHandle(ref, () => ({
+        clear() {
+            setValue("")
+        },
+        focus() {
+            textArea_ref.current?.focus()
+        },
+        changeValue(payload) {
+            setValue(payload)
+        }
+    }))
 
 
     return (
-        <div className={`input-box_07 ${className || ""}`}>
-            <textarea id={"text" + id} dir='auto' className="no-scrollbar" value={value} placeholder={placeHolder} readOnly={readOnly} rows={1} onChange={onChangeHandler} ></textarea>
+        <div className={`input-box_07 ${className || ""} ${error ? "error_07" : ""}`} title={error ? error : ""}>
+            <textarea
+                id={"text" + id}
+                dir='auto'
+                name={name}
+                className="no-scrollbar"
+                value={value}
+                placeholder={placeHolder}
+                readOnly={readOnly}
+                rows={1}
+                onChange={onChangeHandler}
+            ></textarea>
             <label htmlFor={"text" + id}>
                 {useMemo(() => {
                     return LABEL.current?.split('').map((l, idx) =>
@@ -109,4 +174,4 @@ export const TextInput = ({ className, label, defaultValue, onchage, placeHolder
             </label>
         </div>
     )
-}
+})
