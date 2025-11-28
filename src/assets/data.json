@@ -2,110 +2,197 @@
     "Projects": [
         {
             "projectId": 1,
-            "projectname": "Project (1)",
-            "company": "company shomare 1",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (1)",
+            "companyName": "company shomare 1",
+            "startDate": "1404/09/01 - Azr",
+            "endDate": "1404/09/07",
+            "deadline": "7",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 1
         },
         {
             "projectId": 2,
-            "projectname": "Project (2)",
-            "company": "company shomare 2",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (2)",
+            "companyName": "company shomare 2",
+            "startDate": "2025/11/26 - Nov",
+            "endDate": "2025/12/26 - Nov",
+            "deadline": "30",
+            "calenderMode": "gregorian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 1
         },
         {
             "projectId": 3,
-            "projectname": "Project (3)",
-            "company": "company shomare 3",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (3)",
+            "companyName": "company shomare 3",
+            "startDate": "1404/05/21 - Mor",
+            "endDate": "1404/10/31",
+            "deadline": "30",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 1
         },
         {
             "projectId": 4,
-            "projectname": "Project (4)",
-            "company": "company shomare 4",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (4)",
+            "companyName": "company shomare 4",
+            "startDate": "1404/02/01 - Ord",
+            "endDate": "1404/10/31",
+            "deadline": "30",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 2
         },
         {
             "projectId": 5,
-            "projectname": "Project (5)",
-            "company": "company shomare 5",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (5)",
+            "companyName": "company shomare 5",
+            "startDate": "1404/02/01 - Ord",
+            "endDate": "1404/10/31",
+            "deadline": "30",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 2
         },
         {
             "projectId": 6,
-            "projectname": "Project (6)",
-            "company": "company shomare 6",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (6)",
+            "companyName": "company shomare 6",
+            "startDate": "1404/02/01 - Ord",
+            "endDate": "1404/10/31",
+            "deadline": "30",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 2
         },
         {
             "projectId": 7,
-            "projectname": "Project (7)",
-            "company": "company shomare 7",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (7)",
+            "companyName": "company shomare 7",
+            "startDate": "1404/02/01 - Ord",
+            "endDate": "1404/10/31",
+            "deadline": "30",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 1
         },
         {
             "projectId": 8,
-            "projectname": "Project (8)",
-            "company": "company shomare 8",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (8)",
+            "companyName": "company shomare 8",
+            "startDate": "1404/02/01 - Ord",
+            "endDate": "1404/10/31",
+            "deadline": "30",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 1
         },
         {
             "projectId": 9,
-            "projectname": "Project (9)",
-            "company": "company shomare 9",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (9)",
+            "companyName": "company shomare 9",
+            "startDate": "1404/02/01 - Ord",
+            "endDate": "1404/10/31",
+            "deadline": "30",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 2
         },
         {
             "projectId": 10,
-            "projectname": "Project (10)",
-            "company": "company shomare 10",
-            "startDate": "1404/02/01",
-            "dayLeft": "30",
+            "title": "Project (10)",
+            "companyName": "company shomare 10",
+            "startDate": "1404/02/01 - Ord",
+            "endDate": "1404/10/31",
+            "deadline": "30",
+            "calenderMode": "persian",
             "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
             "statusId": 3
         }
     ],
     "projectStatuse": [
         {
-            "id": 1,
-            "status": "Not Complet",
+            "statusId": 1,
+            "title": "Not Complet",
             "key": 1
         },
         {
-            "id": 2,
-            "status": "Completed",
+            "statusId": 2,
+            "title": "Completed",
             "key": 2
         },
         {
-            "id": 3,
-            "status": "Deleted",
+            "statusId": 3,
+            "title": "Deleted",
             "key": 3
+        },
+        {
+            "statusId": 4,
+            "title": "New",
+            "key": 4
+        }
+    ],
+    "todoCounts": [
+        {
+            "id": 1,
+            "projectId": 1,
+            "isDone": 88,
+            "unfinished": 24
+        },
+        {
+            "id": 2,
+            "projectId": 2,
+            "isDone": 91,
+            "unfinished": 5
+        },
+        {
+            "id": 3,
+            "projectId": 3,
+            "isDone": 40,
+            "unfinished": 12
+        },
+        {
+            "id": 4,
+            "projectId": 4,
+            "isDone": 14,
+            "unfinished": 0
+        },
+        {
+            "id": 5,
+            "projectId": 5,
+            "isDone": 28,
+            "unfinished": 0
+        },
+        {
+            "id": 6,
+            "projectId": 6,
+            "isDone": 85,
+            "unfinished": 0
+        },
+        {
+            "id": 7,
+            "projectId": 7,
+            "isDone": 72,
+            "unfinished": 99
+        },
+        {
+            "id": 8,
+            "projectId": 8,
+            "isDone": 97,
+            "unfinished": 14
+        },
+        {
+            "id": 9,
+            "projectId": 9,
+            "isDone": 56,
+            "unfinished": 0
+        },
+        {
+            "id": 10,
+            "projectId": 10,
+            "isDone": 83,
+            "unfinished": 69
         }
     ],
     "notes": [

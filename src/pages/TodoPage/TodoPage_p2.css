@@ -47,6 +47,15 @@
     background-color: var(--body-background);
 }
 
+.empty-notes_p2{
+    position: absolute;
+    inset: 0;
+}
+
+.empty_content_p2{
+
+}
+
 @media screen and (max-width: 1460px) {
     .project-info_p2 {
         width: 20rem;

@@ -18,7 +18,7 @@ const Header = ({ className }: Prop) => {
 
                 <div className="buttons_01">
 
-                    <Link to={'/a'}>
+                    <Link to={'/add-new-project'}>
                         <div className="btn add-btn_01">
                             <span className="icon icon-center">
                                 <BsPlus size={20} />

@@ -1,17 +1,33 @@
 import './ProjectDetailes.css' // => Code 13
 import StatusContent from '../StatusContent/StatusContent'
 import { FaCaretLeft } from 'react-icons/fa6'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { IoClose } from 'react-icons/io5'
+import { useParams } from 'react-router'
+import DATA from "../../assets/data.json"
+import type { Project } from '../../global/interfaces'
+import { deadLineCalculator } from '../AP.FormDatePicker/FormDatePicker'
 
 interface Prop {
-    
+
 }
 
-const ProjectDetailes = ({  }: Prop) => {
+const ProjectDetailes = ({ }: Prop) => {
+    const params = useParams()
     const clopse_btn = useRef<HTMLDivElement>(null)
     const detailes_ref = useRef<HTMLDivElement>(null)
+    const [projectInfo, setProjectInfo] = useState<Project | null>(null);
 
+    ///____________ Get Data from Servar ________________///
+    const getData = () => {
+        const _pID = params.projectID;
+        const project = DATA.Projects.find(i => i.projectId == Number(_pID)) as Project
+        setProjectInfo(project)
+    }
+
+    useEffect(() => {
+        getData()
+    }, [params])
 
     const collapseButtonHandler = () => {
         clopse_btn.current?.classList.add("collapse-active_14")
@@ -19,15 +35,15 @@ const ProjectDetailes = ({  }: Prop) => {
         detailes_ref.current?.parentElement?.style.setProperty("width", "100%")
         detailes_ref.current?.parentElement?.style.setProperty("backdrop-filter", "blur(3px)")
     }
-    
+
     const closeDetiles = () => {
         clopse_btn.current?.classList.remove("collapse-active_14")
         clopse_btn.current?.parentElement?.style.removeProperty("--transform")
-        setTimeout(()=>{
+        setTimeout(() => {
 
             detailes_ref.current?.parentElement?.style.removeProperty("width")
             detailes_ref.current?.parentElement?.style.removeProperty("backdrop-filter")
-        },300)
+        }, 300)
     }
 
 
@@ -35,16 +51,16 @@ const ProjectDetailes = ({  }: Prop) => {
         <div ref={detailes_ref} className="detailes_14">
             <div className="detailes-content_14 no-scrollbar">
                 <div className="h4 title_14">
-                    Project Name
+                    {projectInfo?.title}
                 </div>
 
-                <StatusContent status={1} className='status_14' circlOn circlPuls />
+                <StatusContent status={projectInfo?.statusId!} className='status_14' circlOn circlPuls />
 
-                <DetaileItem label='Company' value='Name of company' />
-                <DetaileItem label='Start At' value='1404/02/01 - 12:00' />
-                <DetaileItem label='Deadline' value='30 day left' />
-                <DetaileItem label='End At' value='1404/03/01 - 12:00' />
-                <DetaileItem label='Discription' value='Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.' />
+                <DetaileItem label='Company' value={projectInfo?.companyName!} />
+                <DetaileItem label='Start At' value={projectInfo?.startDate!} />
+                <DetaileItem label='Deadline' value={`${deadLineCalculator(projectInfo?.endDate , projectInfo?.calenderMode)!} days left`} />
+                <DetaileItem label='End At' value={projectInfo?.endDate!} />
+                <DetaileItem label='Discription' value={projectInfo?.discription!} />
 
 
             </div>

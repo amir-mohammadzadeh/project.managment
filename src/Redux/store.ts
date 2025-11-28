@@ -1,13 +1,17 @@
 import { configureStore } from "@reduxjs/toolkit";
 import userSlice from './SettingReducer/settingSlice'
-import  themeSlice  from "./ThemeRedux/themeSlice";
-import  todoSlice  from "./TodoRedux/TodoSlice";
+import themeSlice from "./ThemeRedux/themeSlice";
+import todoSlice from "./TodoRedux/TodoSlice";
+import projectSlice from "./ProjectsReducer/ProjectsSlice";
+import  ProjectsStatus  from "./ProjectsStatusReducer/ProjectsStatusSlice";
 
 const store = configureStore({
     reducer: {
         _men: userSlice,
         _theme: themeSlice,
-        _notes: todoSlice
+        _notes: todoSlice,
+        _projects: projectSlice,
+        _projectStatus: ProjectsStatus,
     }
 })
 

@@ -20,6 +20,7 @@
 .option_18 {
     flex-grow: 1;
     width: var(--option-width);
+    z-index: 10;
 }
 
 .option_18 input[type="radio"] {
@@ -51,6 +52,28 @@
     background-color: var(--card-bg-2);
 }
 
+
+.date-show_18 {
+    border: 1px solid var(--border-light);
+    padding: .25rem .5rem;
+    border-radius: .5rem;
+    color: var(--text-light);
+    cursor: pointer;
+}
+
+.option_18:has(input[type="radio"]:checked) .date-show_18 {
+    color: var(--text);
+}
+
+.picker-card_18 {
+    width: 100%;
+    max-width: 25rem;
+    background-color: var(--card-bg-2);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: var(--modal-shadow);
+}
+
 .picker-input_18 {
     width: 100%;
     padding: .25rem .75rem;
@@ -58,6 +81,7 @@
     border: 1px solid var(--border-light);
     background-color: inherit;
     transition: .25s;
+    color: var(--text);
 }
 
 .picker-input_18:hover {

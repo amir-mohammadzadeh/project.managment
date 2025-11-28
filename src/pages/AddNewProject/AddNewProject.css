@@ -30,7 +30,7 @@
     z-index: 2;
 }
 .back-btn_p3 .icon{
-    transform: translate(1px , -1px);
+    transform: translate(1px , 0);
 }
 
 .back-btn_p3::before{
@@ -56,7 +56,6 @@
     width: 100%;
 }
 
-
 .add-card_p3{
     width: 100%;
     max-width: 50rem;
@@ -65,44 +64,4 @@
     border-radius: .5rem .5rem 1rem 1rem ;
     background-color: var(--card-bg-1);
     box-shadow: var(--card-shadow);
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-}
-
-.form_p3{
-    flex-grow: 1;
-    padding: 1rem 2rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem 3rem;
-    place-items: center start;
-}
-
-.disc-input_p3{
-    grid-column: span 2;
-}
-
-.disc-input_p3 textarea{
-    max-height: 5rem;
-}
-
-
-.footer_p3{
-    padding: .5rem 1rem 1rem 1rem;
-}
-.confirm_p3{
-    margin-inline-start: auto;
-    background-color: var(--primary);
-    color: var(--white);
-    border: 2px solid transparent;
-
-}
-.confirm_p3:hover{
-    background-color: var(--primary-light);
-    border-color: var(--primary);
-}
-.confirm_p3:active{
-    transition: .1s;
-    scale: .9;
 }

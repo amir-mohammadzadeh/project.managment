@@ -1,53 +1,55 @@
-import { useRef, useState, type ChangeEvent, type MouseEventHandler } from 'react'
+import { useRef } from 'react'
 import './ProjectListCard.css' // => Code 11
-import type React from 'react'
 import CheckBoxToggle from '../CheckBoxToggle/CheckBoxToggle'
 import StatusContent from '../StatusContent/StatusContent'
 import { OptionsListCardOption } from '../OptionsContent/OptionsListCardOption'
+import type { Project } from '../../global/interfaces'
+import { useNavigate } from 'react-router'
+import { deadLineCalculator } from '../AP.FormDatePicker/FormDatePicker'
 
-interface Prop { 
-    selectMode:boolean,
+interface Prop {
+    selectMode: boolean,
+    projectInfo: Project
 }
 
-const ProjectListCard = ({ selectMode }: Prop) => {
-    const cardOptionMenu = useRef<HTMLDivElement>(null)
+const ProjectListCard = ({ selectMode, projectInfo }: Prop) => {
+    const navigate = useNavigate()
     const cardContent = useRef<HTMLDivElement>(null)
+    const clickAllow = useRef<boolean>(false)
 
-    const toggleCardMenuHandler = (e: React.MouseEvent<HTMLDivElement>) => {
-        const btn = e.currentTarget;
-        const parent = btn?.previousElementSibling;
-        console.dir(btn)
-        btn.classList.toggle("menu_open_A11")
-        parent?.classList.toggle("menu_open_B11")
-        cardOptionMenu.current?.classList.toggle("menu_open_C11")
-    }
+    const onOptionMenuToggle = (payload: boolean) => clickAllow.current = payload;
 
     const cardSelecteHandler = (payload: boolean) => {
         const _op = payload ? 0.6 : 1;
         cardContent.current?.setAttribute("style", "opacity:" + _op)
     }
 
+    const cardClickHandler = () => {
+        if (clickAllow.current) return;
+        navigate("/todo-list/" + projectInfo.projectId)
+    }
+
 
     return (
         <div className="prj-card_11">
 
-            <div ref={cardContent} className="card-content_11">
-                <div className="h4 title_11">
+            <div ref={cardContent} className="card-content_11" onClick={cardClickHandler}>
+                <div className="h4 title_11 pointer">
                     <span>
-                        1.
+                        {projectInfo.projectId}.
                     </span>
-                    Project Name
+                    {projectInfo.title}
                 </div>
 
                 <div className="value-content_11">
                     <div className="value-item_11">
-                        50
+                        {projectInfo.isDone}
                         <sub>
                             Completed
                         </sub>
                     </div>
                     <div className="value-item_11">
-                        50
+                        {projectInfo.unfinished}
                         <sub>
                             Not Complete
                         </sub>
@@ -62,14 +64,15 @@ const ProjectListCard = ({ selectMode }: Prop) => {
 
                 <div className="sub-info_11">
                     <span className="text-light font-md">
-                        هوشممند سازان فلان
+                        {projectInfo.companyName}
                     </span>
+                    <hr className="line_11 m-0" />
                     <span className="text-light font-md">
-                        30 day left
+                        {deadLineCalculator(projectInfo.endDate , projectInfo.calenderMode)} days left
                     </span>
                 </div>
 
-                <StatusContent status={2} className={"status_11"} />
+                <StatusContent status={projectInfo.statusId} className={"status_11"} />
 
 
             </div>
@@ -79,11 +82,10 @@ const ProjectListCard = ({ selectMode }: Prop) => {
                     <CheckBoxToggle onChecked={cardSelecteHandler} />
                 </div>
                 :
-            <OptionsListCardOption />
+                <OptionsListCardOption onChange={onOptionMenuToggle} projectId={projectInfo.projectId} statusId={projectInfo.statusId} />
             }
 
 
-         
 
 
         </div>

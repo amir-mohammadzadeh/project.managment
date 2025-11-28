@@ -1,98 +1,126 @@
-.h-full{
+.h-full {
     height: 100%;
 }
-.w-full{
+
+.w-full {
     width: 100%;
 }
 
-.flex{
+.tect-center {
+    text-align: center !important;
+}
+
+.flex {
     display: flex;
 }
-.flex-center{
+
+.flex-center {
     display: flex;
     align-items: center;
 }
-.justfy-center{
+
+.grow{
+    flex-grow: 1 !important;
+}
+
+.justfy-center {
     justify-content: center !important;
 }
-.justfy-sb{
+
+.justfy-sb {
     justify-content: space-between !important;
 }
-.justfy-sa{
+
+.justfy-sa {
     justify-content: space-around !important;
 }
-.justfy-se{
+
+.justfy-se {
     justify-content: space-evenly !important;
 }
 
-.self-end{
+.self-end {
     align-self: flex-end !important;
 }
 
-.icon-center{
+.icon-center {
     display: grid;
     place-items: center;
 }
 
-.gap-0{
+.gap-0 {
     gap: 0 !important;
 }
-.gap-1{
+
+.gap-1 {
     gap: .25rem !important;
 }
 
-.gap-2{
+.gap-2 {
     gap: .5rem !important;
 }
-.gap-3{
+
+.gap-3 {
     gap: .75rem !important;
 }
-.gap-4{
+
+.gap-4 {
     gap: 1rem !important;
 }
 
-.p-0{
+.p-0 {}
 
-}
-
-.p-1{
-    padding: .25rem !important ;
-}
-.p-2{
-    padding: .5rem !important ;
+.p-1 {
+    padding: .25rem !important;
 }
 
-.px-1{
-    padding-inline: .25rem !important ;
-}
-.px-2{
-    padding-inline: .5rem !important ;
+.p-2 {
+    padding: .5rem !important;
 }
 
-.px-4{
+.px-1 {
+    padding-inline: .25rem !important;
+}
+
+.px-2 {
+    padding-inline: .5rem !important;
+}
+
+.px-4 {
     padding-inline: 1rem !important;
 }
 
-.py-0{
+.py-0 {
     padding-block: 0 !important;
 }
-.py-1{
-    padding-block: .5rem !important; 
+
+.py-1 {
+    padding-block: .5rem !important;
 }
-.py-2{
+
+.py-2 {
     padding-block: .75rem !important;
 }
-.py-3{
+
+.py-3 {
     padding-block: 1rem !important;
 }
 
-.m-0{
+.m-0 {
     margin: 0 !important;
 }
 
-.puls{
-  --puls-color: var(--primary);
-  animation: 2s infinite puls-animation;
+.mb-2 {
+    margin-bottom: .5rem !important;
+}
+
+.mb-5 {
+    margin-bottom: 1.25rem !important;
+}
+
+.puls {
+    --puls-color: var(--primary);
+    animation: 2s infinite puls-animation;
 }
 
 

@@ -61,7 +61,7 @@ const ValueContent = ({ position, value, totalValue, color, label }: ValueProp_B
         }
 
         valueStyle.current = {
-            "--value": ((value * 360) / totalValue) + "deg",
+            "--value": ((value * 360) / (totalValue || 360)) + "deg",
             "--front-color": color
         } as CSSProperties
 
@@ -82,7 +82,9 @@ const ValueContent = ({ position, value, totalValue, color, label }: ValueProp_B
         <div className="value-content_19 un-selecte">
 
             <div className="value_19" style={valueStyle.current}>
-                <span className="dote_v12"></span>
+
+                <span className="dote_v12" hidden={value == totalValue || value == 0} />
+
                 <span>
                     {value}
                 </span>

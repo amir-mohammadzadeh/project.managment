@@ -1,38 +1,25 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import CheckBoxToggle from '../CheckBoxToggle/CheckBoxToggle'
-import StatusContent from '../StatusContent/StatusContent'
-import './ProjectGridCard.css' // => Code 12
+import { useRef } from 'react'
 import { useNavigate } from 'react-router'
-import { useSelector } from 'react-redux'
 import { OptionsGridCardOption } from '../OptionsContent/OptionsGridCardOption'
+import { deadLineCalculator } from '../AP.FormDatePicker/FormDatePicker'
+import CheckBoxToggle from '../CheckBoxToggle/CheckBoxToggle'
 import ValueContent from '../PP.ValueContent/ValueContent'
+import StatusContent from '../StatusContent/StatusContent'
+import type { Project } from '../../global/interfaces'
+import './ProjectGridCard.css' // => Code 12
 
-export interface Prop {
-    selectMode:boolean,
+interface Prop {
+    selectMode: boolean,
+    projectInfo: Project
 }
 
 
-const ProjectGridCard = ({ selectMode }: Prop) => {
+const ProjectGridCard = ({ selectMode, projectInfo }: Prop) => {
     const navigate = useNavigate()
-    const t = useSelector((state:any) => state._men)
-
     const cardContent = useRef<HTMLDivElement>(null)
-    //const [selectMode, setSelectMode] = useState(false);
+    const clickAllow = useRef<boolean>(false);
 
-    const optionToggleHandler = (status: boolean) => {
-        status ?
-            cardContent.current?.setAttribute("style", "filter: blur(2px)")
-            :
-            cardContent.current?.removeAttribute("style")
-    }
-
-    const cardEditHandler = () => {
-        console.log("Edit function")
-    }
-
-    const cardDeleteHandler = () => {
-        console.log("Delete  function")
-    }
+    const optionToggleHandler = (status: boolean) => clickAllow.current = status;
 
     const cardSelecteHandler = (payload: boolean) => {
         const _op = payload ? 0.5 : 1;
@@ -40,40 +27,39 @@ const ProjectGridCard = ({ selectMode }: Prop) => {
     }
 
     const cardClickHandler = () => {
-        //navigate('/todo-list/1')
-        console.log("card clicked...")
+        if (clickAllow.current) return;
+        navigate('/todo-list/' + projectInfo.projectId)
     }
 
 
-    return (
+    return (<>
         <div className="prj-card_12">
 
             <div className="options-content_12">
 
-
                 {selectMode ?
                     <CheckBoxToggle onChecked={cardSelecteHandler} />
                     :
-                    <OptionsGridCardOption onToggle={optionToggleHandler} onDelete={cardDeleteHandler} onEdit={cardEditHandler} />
+                    <OptionsGridCardOption onToggle={optionToggleHandler} projectId={projectInfo.projectId} statusId={projectInfo.statusId} />
                 }
 
             </div>
             <div ref={cardContent} className="card-content_12" onClick={cardClickHandler}>
-                <StatusContent status={1} className="status_12" circlOn />
+                <StatusContent status={projectInfo.statusId} className="status_12" circlOn />
 
 
-                <div className="h4 title_12">
-                    Project Name
+                <div className="h4 title_12 pointer">
+                    {projectInfo.title}
                 </div>
 
 
                 <div className="short-disc_12">
                     <div className="mb-2">
-                        Name of company
+                        {projectInfo.companyName}
                     </div>
 
                     <div className="">
-                        30 day left
+                        {deadLineCalculator(projectInfo.endDate , projectInfo.calenderMode)} days left
                     </div>
                 </div>
 
@@ -83,15 +69,15 @@ const ProjectGridCard = ({ selectMode }: Prop) => {
                         label='Completed'
                         position="center top"
                         color='var(--green)'
-                        value={10}
-                        totalValue={50}
+                        value={projectInfo.isDone}
+                        totalValue={projectInfo.isDone + projectInfo.unfinished}
                     />
                     <ValueContent
                         label='Not Completed'
                         position="center top"
                         color='var(--red)'
-                        value={40}
-                        totalValue={50}
+                        value={projectInfo.unfinished}
+                        totalValue={projectInfo.isDone + projectInfo.unfinished}
                     />
 
                 </div>
@@ -100,6 +86,8 @@ const ProjectGridCard = ({ selectMode }: Prop) => {
 
 
         </div>
-    )
+
+
+    </>)
 }
 export default ProjectGridCard

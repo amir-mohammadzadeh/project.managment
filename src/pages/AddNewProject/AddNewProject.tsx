@@ -1,18 +1,63 @@
+import { useState, } from "react";
+import { useDispatch } from "react-redux";
+import { useMatch, useNavigate, useParams } from "react-router";
+import type { Project } from "../../global/interfaces";
 import { TbSquareRoundedChevronLeft } from "react-icons/tb";
-import Input, { TextInput } from '../../components/Input/Input'
-import FormDatePicker from '../../components/AP.FormDatePicker/FormDatePicker'
+import ProjectForm from "../../components/ProjectForm/ProjectForm";
+import { editProject, setNewProject } from "../../Redux/ProjectsReducer/ProjectsSlice";
+import ProjectPreviewForm from "../../components/ANP.ProjectPreviewForm/ProjectPreviewForm";
 import './AddNewProject.css' // => Code p3
 
+
 const AddNewProject = () => {
+  const _editMode = useMatch("/edit-project/:projectID")
+  const params = useParams()
+  const navigate = useNavigate();
+  const dispatch = useDispatch()
+  const [, _refresh] = useState(0);
+  const [previewMode, setPreviewMode] = useState<Project | null>(null);
 
 
+  const backButtonHandler = () => navigate(-1);
 
-  const inputChangeHandler = (text: string) => {
-    console.log(text)
+  const resetFormHandler = () => _editMode ? navigate("/") : setPreviewMode(null);
+
+
+  const submitHandler = (form: FormData, action: string) => {
+    action == "CREATE" ? submitHandler_Create(form) : submitHandler_Edit(form)
   }
 
-  const t = new Date()
-  t.setDate(t.getDate() + 3);
+  const submitHandler_Create = async (form: FormData) => {
+    //---> Send form to backEnd and get respons:
+    const response = await responseSimulator(form) as Project;
+
+    dispatch(setNewProject(response))
+
+    setPreviewMode(response)
+
+    //----> Form log...
+    for (const pair of form.entries()) {
+      console.log(pair[0], pair[1]);
+    }
+  }
+
+  const submitHandler_Edit = async (form: FormData) => {
+    //---> Send form to backEnd and get respons:
+    const response = await responseSimulator(form) as Project;
+
+    //----> Form log...
+    for (const pair of form.entries()) {
+      console.log(pair[0], pair[1]);
+    }
+
+    dispatch(editProject({
+      id: params.projectID,
+      project: response
+    }))
+
+    setPreviewMode(response)
+
+  }
 
 
   return (
@@ -20,10 +65,10 @@ const AddNewProject = () => {
 
       <header className="header_p3">
         <div className="h3 m-0">
-          Add new project
+          {_editMode ? "Edit project " : "Add new project"}
         </div>
 
-        <div className="flex-center gap-2 back-btn_p3">
+        <div className="flex-center gap-2 back-btn_p3" onClick={backButtonHandler}>
           <span className="icon">
             <TbSquareRoundedChevronLeft size={22} />
           </span>
@@ -34,45 +79,13 @@ const AddNewProject = () => {
       </header>
 
       <div className="add-card_p3">
-        <form className="form_p3">
 
-          <Input
-            label={"Project Title"}
-            onchage={inputChangeHandler}
-          />
-          <Input
-            label={"Company Name"}
-            onchage={inputChangeHandler}
-          />
-          <FormDatePicker />
+        {previewMode != null ?
+          <ProjectPreviewForm editMode={_editMode != null} onReset={resetFormHandler} project={previewMode} />
+          :
+          <ProjectForm onSubmit={submitHandler} />
+        }
 
-          <div className="flex-center gap-3">
-
-            <Input label={"Deadline"} placeHolder='How many days?' type='number' onchage={inputChangeHandler} />
-            <span className="self-end">
-              Day
-            </span>
-          </div>
-
-          <div className="">
-            <Input label={"End At"} readOnly={true} defaultValue={t.toISOString().split('T')[0]} onchage={inputChangeHandler} />
-
-          </div>
-
-          <TextInput label={"Discription"} placeHolder='About the project' className="disc-input_p3" onchage={inputChangeHandler} />
-
-
-        </form>
-
-        <div className="footer_p3">
-          <div className="btn flex-center gap-2 justfy-center confirm_p3">
-            <span className="icon">
-
-            </span>
-            Add
-          </div>
-
-        </div>
 
       </div>
 
@@ -82,3 +95,11 @@ const AddNewProject = () => {
   )
 }
 export default AddNewProject
+
+const responseSimulator = async (form: FormData) => {
+  let res = {};
+  for (const pair of form.entries()) {
+    res = { ...res, [pair[0]]: pair[1] }
+  }
+  return res;
+}

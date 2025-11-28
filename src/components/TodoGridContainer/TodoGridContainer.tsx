@@ -8,6 +8,7 @@ import ToDoCard from '../ToDoCard/ToDoCard';
 import TodoPreviewModal from '../TodoPreviewModal/TodoPreviewModal';
 import DeleteModule from '../DeleteModule/DeleteModule';
 import DATA from "../../assets/data.json"
+import { useParams } from 'react-router';
 
 interface Prop {
     className?: string | ""
@@ -20,15 +21,15 @@ export type PreviewModal = {
 }
 
 const TodoGridContainer = ({ className }: Prop) => {
-    //const params = useParams()
+    const params = useParams()
     const dispatch = useDispatch()
     const [pending, setPending] = useState(true);
     const [deleteCard, setDeleteCard] = useState({ show: false, id: null });
     const [preview, setCardPreview] = useState<PreviewModal | null>(null);
     const content = useRef<HTMLDivElement>(null);
-
     const THEME = useSelector((state: RootState) => state._theme)
-    const notes = useSelector((state: RootState) => state._notes)
+    const NoteList = useSelector((state: RootState) => state._notes)
+
 
     useEffect(() => {
         (deleteCard.show || preview?.open) ?
@@ -37,18 +38,18 @@ const TodoGridContainer = ({ className }: Prop) => {
     }, [deleteCard, preview])
 
     useEffect(() => {
-        todoListGenrator(getData(1))
+        todoListGenrator(getData())
     }, [])
 
     useEffect(() => {
         if (preview?.open) togglePreviewCardToDone()
-    }, [notes])
+    }, [NoteList])
 
 
     ///____________ Get Data from Servar ________________///
-    const getData = (id: number) => {
-        //const _p = params.projectId;
-        return DATA.notes.filter(i => i.projectID == id).reverse()
+    const getData = () => {
+        const _pID = params.projectID;
+        return DATA.notes.filter(i => i.projectID == Number(_pID)).reverse()
     }
 
     ///_________ Create and set list of Todos ____________///
@@ -137,10 +138,10 @@ const TodoGridContainer = ({ className }: Prop) => {
 
     ///===========>   Todo List    <===========\\\
     const NotesCotent = useMemo(() => {
-        return notes.map(note =>
+        return NoteList.map(note =>
             <ToDoCard key={note.noteId} todoInfo={note} onCardAction={cardActionsHandler} />
         )
-    }, [notes])
+    }, [NoteList])
 
     return (<>
         <div ref={content} className={className}>
@@ -153,9 +154,11 @@ const TodoGridContainer = ({ className }: Prop) => {
 
             {!pending && NotesCotent}
 
-            {!pending && notes.length == 0 &&
-                <div className="">
-                    No Note....
+            {!pending && NoteList.length == 0 &&
+                <div className="empty-notes_p2 icon-center">
+                    <span className="h1 m-0 text-light">
+                        No notes added yet....
+                    </span>
                 </div>
             }
 

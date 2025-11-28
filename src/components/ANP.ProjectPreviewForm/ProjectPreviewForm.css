@@ -1,0 +1,98 @@
+.preview-form_23 {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+}
+
+.content_23 {
+    flex-grow: 1;
+    max-height: 85%;
+    padding: 1rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "msg msg" "title title" "company company" "sd disc" "ed disc" "deadline disc";
+    place-items: center stretch;
+    gap: 1rem 2rem;
+    overflow-y: auto;
+}
+
+
+.massege_23 {
+    grid-area: msg;
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--green);
+}
+
+.item_23 {
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: .25rem;
+}
+
+.content_23 .item_23:nth-child(2) {
+    grid-area: title;
+}
+
+.content_23 .item_23:nth-child(3) {
+    grid-area: company;
+}
+
+.content_23 .item_23:nth-child(4) {
+    grid-area: sd;
+}
+
+.content_23 .item_23:nth-child(5) {
+    grid-area: ed;
+}
+
+.content_23 .item_23:nth-child(6) {
+    grid-area: deadline;
+}
+
+.label_23 {
+    color: var(--text-light);
+    padding-inline-end: .5rem;
+}
+
+.value_23 {
+    color: var(--text);
+}
+
+.disc_23 {
+    place-self: stretch;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    grid-area: disc;
+}
+
+.disc_23 p {
+    max-height: 9rem;
+    flex-grow: 1;
+    overflow-y: auto;
+    text-align: justify;
+    padding-inline-start: .75rem;
+}
+
+.empty-item_23 {
+    color: var(--red-100);
+}
+
+.reset-btn_23 {
+    width: max-content;
+    margin-inline-start: auto;
+    padding-inline: .75rem 1rem;
+    background-color: transparent;
+    color: var(--primary-light);
+    box-shadow: var(--card-shadow-2);
+}
+
+.reset-btn_23:hover {
+    color: var(--primary);
+    scale: .98;
+}
+
+.reset-btn_23:active {
+    box-shadow: var(--btn-shadow-2);
+}

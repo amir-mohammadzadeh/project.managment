@@ -1,14 +1,54 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import CheckBoxToggle from '../../components/CheckBoxToggle/CheckBoxToggle'
 import Header from '../../components/PP.Header/Header'
 import ProjectListCard from '../../components/ProjectCard/ProjectListCard'
 import ProjectGridCard from '../../components/ProjectCard/ProjectGridCard'
 import './ProjectsPage_p1.css'  // Code p1
 import { IoTrash } from "react-icons/io5";
+import DATA from "../../assets/data.json"
+import { useDispatch, useSelector } from 'react-redux'
+import type { RootState } from '../../Redux/store'
+import { setProjects } from '../../Redux/ProjectsReducer/ProjectsSlice'
+import type { Project, ProjectStatus } from '../../global/interfaces'
+import { setStatusList } from '../../Redux/ProjectsStatusReducer/ProjectsStatusSlice'
+
 
 const ProjectsPage = () => {
+  const dispatch = useDispatch()
   const [projectViewMode, setProjectViewMode] = useState("GRID");
   const [selectMode, setSelectMode] = useState(false);
+
+  const projectList = useSelector((state: RootState) => state._projects)
+
+  ///========== Get Project List from backend ==============///
+  const getProjectList = () => {
+    //---> Get projects list:
+    const dataList = DATA.Projects as Project[];
+
+    //----> get todo count of projects:
+    const countList = DATA.todoCounts;
+
+    const _newData = dataList.map(i => {
+      const item = countList.find(j => j.projectId == i.projectId)
+      return { ...i, isDone: item?.isDone, unfinished: item?.unfinished }
+    })
+    //console.log(_newData)
+    dispatch(setProjects(_newData))
+  }
+
+  const getProjectStatusList = () => {//---> Get projects status:
+    const statusList = DATA.projectStatuse as ProjectStatus[];
+
+    dispatch(setStatusList(statusList));
+  }
+
+
+  useEffect(() => {
+    if (projectList.length <= 0) {
+      getProjectStatusList()
+      getProjectList()
+    }
+  }, [])
 
 
   const selectAllHandler = () => {
@@ -50,37 +90,26 @@ const ProjectsPage = () => {
 
       }
 
-
       {projectViewMode == "GRID" &&
         <div className="gride-container_p1">
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
-          <ProjectGridCard selectMode={selectMode} />
+          {projectList.map(_p =>
+
+            <ProjectGridCard key={_p.projectId} selectMode={selectMode} projectInfo={_p} />
+
+          )}
+
         </div>
 
       }
 
       {projectViewMode == "LIST" &&
         <div className="list-container_p1">
+          {projectList.map(_p =>
 
-          <ProjectListCard selectMode={selectMode} />
-          <ProjectListCard selectMode={selectMode} />
-          <ProjectListCard selectMode={selectMode} />
-          <ProjectListCard selectMode={selectMode} />
-          <ProjectListCard selectMode={selectMode} />
+            <ProjectListCard key={_p.projectId} selectMode={selectMode} projectInfo={_p} />
+
+          )}
+
         </div>
       }
 

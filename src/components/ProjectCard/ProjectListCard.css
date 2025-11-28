@@ -6,6 +6,7 @@
     margin-inline: auto;
     border-radius: .75rem;
     box-shadow: var(--card-shadow-2);
+    cursor: default;
 }
 
 .card-content_11 {
@@ -63,9 +64,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    padding-inline: 1rem;
+    gap: .5rem;
+    padding-inline: .25rem;
     flex: 1 0 15%;
+}
+
+.line_11{
+    height: 1.5rem;
+    border: 0;
+    border-left: 1px solid var(--line-2);
+    transform: rotate(10deg);
 }
 
 .select-btn_11 {

@@ -22,6 +22,10 @@ const routes = createBrowserRouter([
                 path:"add-new-project",
                 element:<AddNewProject />
             },
+            {
+                path:"edit-project/:projectID",
+                element:<AddNewProject />
+            },
         ]
         
     }
