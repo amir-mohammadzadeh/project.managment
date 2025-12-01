@@ -30,6 +30,6 @@ const routes = createBrowserRouter([
         
     }
     
-]as RouteObject[])
+]as RouteObject[] , {basename:"/project.managment/"})
 
 export default routes
