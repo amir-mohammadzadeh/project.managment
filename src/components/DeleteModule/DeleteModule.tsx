@@ -6,9 +6,10 @@ import { IoTrash } from 'react-icons/io5'
 interface Prop {
     onCancel: () => void,
     onYes: () => void,
+    msg?: string,
 }
 
-const DeleteModule = ({ onCancel, onYes }: Prop) => {
+const DeleteModule = ({ onCancel, onYes, msg }: Prop) => {
     const modal_ref = useRef<HTMLDivElement | null>(null)
 
     const closeAction = useOutClicker(onCancel)
@@ -28,7 +29,7 @@ const DeleteModule = ({ onCancel, onYes }: Prop) => {
                         Delete Todo?
                     </div>
                     <p className="text-light m-0">
-                        Are you sure you want to delete this "Note" ?!
+                        {msg ? msg : 'Are you sure you want to delete this "Note" ?!'}
                     </p>
                 </div>
                 <div className="buttons_09">

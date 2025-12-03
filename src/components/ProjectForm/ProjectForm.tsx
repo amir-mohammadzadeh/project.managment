@@ -165,37 +165,3 @@ const ProjectForm = ({ onSubmit }: Prop) => {
     </>)
 }
 export default ProjectForm
-
-
-/*
-        const [_y, _m, _d] = uu?.split("/") as string[];
-        let newDay = n + Number(_d)
-        let newMonth = Number(_m)
-        let newYear = Number(_y)
- 
-        if (newDay > 30) {
-            let y1 = Math.floor(newDay / 30)
-            let y2 = Math.floor(newDay % 30)
-            newDay = y2;
-            newMonth = Number(_m) + y1;
-        }
- 
-        if (newMonth > 12) {
-            let y1 = Math.floor(newMonth / 12)
-            let y2 = Math.floor(newMonth % 12)
-            newMonth = y2;
-            newYear = Number(_y) + y1;
-        }
- 
-        let date = `${newYear}/${newMonth < 10 ? "0" + newMonth : newMonth}/${newDay < 10 ? "0" + newDay : newDay}`;
- 
-        if (formValues.current?.calenderMode == "persian") {
-            //const d = new DateObject(`${newYear}/${newMonth}/${newDay}`).convert(persian, persian_en);
-            const d = new DateObject({date:`${newYear}/${newMonth}/${newDay}`,calendar:persian , locale: persian_en,format:"YYYY/MM/DD - MMM"});
-            date = d.toString();
-        }
- 
- 
-endDateInput_ref.current?.changeValue(date)
-formValues.current = { ...formValues.current, endDate: date }
-*/

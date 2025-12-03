@@ -47,7 +47,7 @@ export const OptionsListCardOption = ({ className, onChange, projectId, statusId
 
     const editClickHandler = () => {
         if (statusId == 3) return;
-        navigate("/todo-list/" + projectId)
+        navigate("/edit-project/" + projectId)
     }
 
     return (<>

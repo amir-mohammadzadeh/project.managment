@@ -114,7 +114,7 @@
     "projectStatuse": [
         {
             "statusId": 1,
-            "title": "Not Complet",
+            "title": "In Progress",
             "key": 1
         },
         {
@@ -129,7 +129,7 @@
         },
         {
             "statusId": 4,
-            "title": "New",
+            "title": "Not Started",
             "key": 4
         }
     ],

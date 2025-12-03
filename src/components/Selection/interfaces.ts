@@ -2,9 +2,9 @@
 export interface Prop {
   className: String,
   label?: String | undefined,
-  value: number | null,
+  value?: number | null,
   optionList: Options[],
-  defaultValue?: string | undefined,
+  defaultValue?: string,
   searchAction?: boolean | undefined,
   error?: string | undefined,
   onSelecte: (payload:Options | null) => void,

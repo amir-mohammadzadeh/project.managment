@@ -31,7 +31,7 @@ const Navigation = () => {
                 </NavLink>
 
                 
-                <NavLink to={"/todo-list/3"} className={link => link.isActive ? "active-link_02" : ""} >
+                <NavLink to={"/todo-list/3"} className={link => link.isActive ? "active-link_02" : ""} hidden>
                     <div className="link_02">
 
                         <div className="icon">

@@ -1,4 +1,5 @@
 import { useRef, type CSSProperties, type MouseEvent } from "react";
+import { DONE_BUTTON_IMG, DONE_STAMP_IMG, TODO_BORDER_IMG } from "../../assets/path";
 import { BsFillPinAngleFill, BsPin, BsTrash3 } from "react-icons/bs";
 import { BiSolidEditAlt } from "react-icons/bi";
 import { GiResize } from "react-icons/gi";
@@ -14,9 +15,6 @@ interface Prop {
 }
 
 const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId, text }: Prop & Notes) => {
-  const DONE_IMAGE = "/Media/check7.svg";
-  const DONE_IMAGE_2 = "/Media/done_2.png";
-  const BORDER_IMAGE = "/Media/bor2.webp";
   const cardContent = useRef<HTMLDivElement | null>(null)
 
 
@@ -68,12 +66,12 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
     <div ref={cardContent} id={`noteCard_${noteId}`} className={`card-front_15 ${isDone ? "done_15" : ""} flip_card`}>
 
       <div className="border_15">
-        <div className="img-mask" style={{ "--mask-img": `url(${BORDER_IMAGE})` } as CSSProperties} />
+        <div className="img-mask" style={{ "--mask-img": `url(${TODO_BORDER_IMG})` } as CSSProperties} />
       </div>
 
       {isDone &&
         <div className="complet-img_15 icon-center">
-          <div className="img-mask" style={{ "--mask-img": `url(${DONE_IMAGE_2})` } as CSSProperties} />
+          <div className="img-mask" style={{ "--mask-img": `url(${DONE_STAMP_IMG})` } as CSSProperties} />
         </div>
       }
 
@@ -121,7 +119,7 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
             defaultValue={isDone}
             onChecked={isDoneHandler}
           >
-            <div className="img-mask" style={{ "--mask-img": `url(${DONE_IMAGE})` } as CSSProperties} />
+            <div className="img-mask" style={{ "--mask-img": `url(${DONE_BUTTON_IMG})` } as CSSProperties} />
 
           </CheckBoxToggle>
         </div>

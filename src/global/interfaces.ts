@@ -15,7 +15,7 @@ export interface Notes {
     themeId?: number
 }
 
-export interface Project {
+export interface ProjectData {
     projectId: number,
     title: string,
     companyName?: string,
@@ -25,9 +25,16 @@ export interface Project {
     endDate?: string,
     calenderMode?: string,
     statusId: number,
+}
+
+export interface ProjectTodoCount {
+    id: number,
+    projectId: number,
     isDone: number,
     unfinished: number
 }
+
+export interface Project extends ProjectData , Omit<ProjectTodoCount , "id"> {}
 
 export interface ProjectStatus {
     statusId: number,

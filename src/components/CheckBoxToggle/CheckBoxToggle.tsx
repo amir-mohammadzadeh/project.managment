@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react'
+import { useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react'
 import './CheckBoxToggle.css' // => Code 06
 
 const CheckBoxToggle = ({ className,labelClassName, onChecked, defaultValue,children }: Prop) => {

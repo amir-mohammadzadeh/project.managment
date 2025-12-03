@@ -1,33 +1,21 @@
-import { useRef } from 'react'
-import './ProjectListCard.css' // => Code 11
+import ProjectCardHOC, { type ComponentProp, type HOCpassProps } from '../../HOC/ProjectCardHOC'
 import CheckBoxToggle from '../CheckBoxToggle/CheckBoxToggle'
 import StatusContent from '../StatusContent/StatusContent'
 import { OptionsListCardOption } from '../OptionsContent/OptionsListCardOption'
-import type { Project } from '../../global/interfaces'
-import { useNavigate } from 'react-router'
 import { deadLineCalculator } from '../AP.FormDatePicker/FormDatePicker'
+import './ProjectListCard.css'; // => Code 11
 
-interface Prop {
-    selectMode: boolean,
-    projectInfo: Project
-}
+interface Prop extends ComponentProp, HOCpassProps { }
 
-const ProjectListCard = ({ selectMode, projectInfo }: Prop) => {
-    const navigate = useNavigate()
-    const cardContent = useRef<HTMLDivElement>(null)
-    const clickAllow = useRef<boolean>(false)
-
-    const onOptionMenuToggle = (payload: boolean) => clickAllow.current = payload;
-
-    const cardSelecteHandler = (payload: boolean) => {
-        const _op = payload ? 0.6 : 1;
-        cardContent.current?.setAttribute("style", "opacity:" + _op)
-    }
-
-    const cardClickHandler = () => {
-        if (clickAllow.current) return;
-        navigate("/todo-list/" + projectInfo.projectId)
-    }
+const ProjectListCard = ({
+    selectMode,
+    projectInfo,
+    isSelected,
+    cardSelecteHandler,
+    cardClickHandler,
+    cardClickStatusHandler,
+    cardContent
+}: Prop) => {
 
 
     return (
@@ -68,28 +56,25 @@ const ProjectListCard = ({ selectMode, projectInfo }: Prop) => {
                     </span>
                     <hr className="line_11 m-0" />
                     <span className="text-light font-md">
-                        {deadLineCalculator(projectInfo.endDate , projectInfo.calenderMode)} days left
+                        {deadLineCalculator(projectInfo.endDate, projectInfo.calenderMode)} days left
                     </span>
                 </div>
 
                 <StatusContent status={projectInfo.statusId} className={"status_11"} />
 
-
             </div>
 
             {selectMode ?
                 <div className="select-btn_11">
-                    <CheckBoxToggle onChecked={cardSelecteHandler} />
+                    <CheckBoxToggle defaultValue={isSelected} onChecked={cardSelecteHandler} />
                 </div>
                 :
-                <OptionsListCardOption onChange={onOptionMenuToggle} projectId={projectInfo.projectId} statusId={projectInfo.statusId} />
+                <OptionsListCardOption onChange={cardClickStatusHandler} projectId={projectInfo.projectId} statusId={projectInfo.statusId} />
             }
-
-
 
 
         </div>
     )
 }
 
-export default ProjectListCard
+export default ProjectCardHOC(ProjectListCard)

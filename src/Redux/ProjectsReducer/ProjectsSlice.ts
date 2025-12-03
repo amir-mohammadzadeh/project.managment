@@ -1,11 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { Project } from '../../global/interfaces';
 
+const DELETE_STATUS_ID = 3;
 
 const initialState = [] as Project[];
 
 export const projectSlice = createSlice({
-    name: 'Project',
+    name: 'Projects',
     initialState: initialState,
     reducers: {
         setProjects: (state, action) => {
@@ -22,23 +23,36 @@ export const projectSlice = createSlice({
         editProject: (state, action) => {
 
             let _new = state.map(i =>
-                i.projectId == action.payload.id ? ({ ...i, ...action.payload.project }) : i 
+                i.projectId == action.payload.id ? ({ ...i, ...action.payload.project }) : i
             )
 
             return sortingData(_new);
         },
         deleteProject: (state, action) => {
             let _new = state.map(i =>
-                i.projectId == action.payload ? { ...i, statusId: 3 } : i
+                i.projectId == action.payload ? { ...i, statusId: DELETE_STATUS_ID } : i
             )
             return sortingData(_new)
+        },
+        deleteListOfProjects: (state, action) => {
+            let _new = state.map(i =>
+                action.payload.includes(i.projectId) ? { ...i, statusId: DELETE_STATUS_ID } : i
+            )
+            return sortingData(_new)
+        },
+        filterProjectsByStatus: (state, action) => {
+            let _new = state.filter(i => i.statusId == action.payload)
+            return sortingData(_new);
+        },
+        searchProject: (state, action) => {
+            let _new = state.filter(i => i.title.includes(action.payload))
+            return sortingData(_new);
         }
-
 
     },
 })
 
-export const { setProjects, setNewProject, editProject, deleteProject } = projectSlice.actions;
+export const { setProjects, setNewProject, editProject, deleteProject, filterProjectsByStatus, searchProject, deleteListOfProjects } = projectSlice.actions;
 
 export default projectSlice.reducer
 
@@ -54,12 +68,9 @@ const sortingData = (data: Project[]) => {
 const idGenerator = (idList: number[]) => {
     let _id;
     let exit = false;
-
     do {
         _id = Math.floor((Math.random() * 100) + 1)
         exit = idList.includes(_id);
     } while (exit);
-
-
     return _id;
 }

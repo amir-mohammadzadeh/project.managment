@@ -1,35 +1,23 @@
-import { useRef } from 'react'
-import { useNavigate } from 'react-router'
+import ProjectCardHOC, { type ComponentProp, type HOCpassProps } from '../../HOC/ProjectCardHOC'
 import { OptionsGridCardOption } from '../OptionsContent/OptionsGridCardOption'
 import { deadLineCalculator } from '../AP.FormDatePicker/FormDatePicker'
 import CheckBoxToggle from '../CheckBoxToggle/CheckBoxToggle'
 import ValueContent from '../PP.ValueContent/ValueContent'
 import StatusContent from '../StatusContent/StatusContent'
-import type { Project } from '../../global/interfaces'
 import './ProjectGridCard.css' // => Code 12
 
-interface Prop {
-    selectMode: boolean,
-    projectInfo: Project
-}
 
+interface Prop extends ComponentProp, HOCpassProps { }
 
-const ProjectGridCard = ({ selectMode, projectInfo }: Prop) => {
-    const navigate = useNavigate()
-    const cardContent = useRef<HTMLDivElement>(null)
-    const clickAllow = useRef<boolean>(false);
-
-    const optionToggleHandler = (status: boolean) => clickAllow.current = status;
-
-    const cardSelecteHandler = (payload: boolean) => {
-        const _op = payload ? 0.5 : 1;
-        cardContent.current?.setAttribute("style", "opacity:" + _op)
-    }
-
-    const cardClickHandler = () => {
-        if (clickAllow.current) return;
-        navigate('/todo-list/' + projectInfo.projectId)
-    }
+const ProjectGridCard = ({
+    selectMode,
+    projectInfo,
+    isSelected,
+    cardSelecteHandler,
+    cardClickHandler,
+    cardClickStatusHandler,
+    cardContent,
+}: Prop) => {
 
 
     return (<>
@@ -38,20 +26,18 @@ const ProjectGridCard = ({ selectMode, projectInfo }: Prop) => {
             <div className="options-content_12">
 
                 {selectMode ?
-                    <CheckBoxToggle onChecked={cardSelecteHandler} />
+                    <CheckBoxToggle defaultValue={isSelected} onChecked={cardSelecteHandler} />
                     :
-                    <OptionsGridCardOption onToggle={optionToggleHandler} projectId={projectInfo.projectId} statusId={projectInfo.statusId} />
+                    <OptionsGridCardOption onToggle={cardClickStatusHandler} projectId={projectInfo.projectId} statusId={projectInfo.statusId} />
                 }
 
             </div>
             <div ref={cardContent} className="card-content_12" onClick={cardClickHandler}>
                 <StatusContent status={projectInfo.statusId} className="status_12" circlOn />
 
-
                 <div className="h4 title_12 pointer">
                     {projectInfo.title}
                 </div>
-
 
                 <div className="short-disc_12">
                     <div className="mb-2">
@@ -59,7 +45,7 @@ const ProjectGridCard = ({ selectMode, projectInfo }: Prop) => {
                     </div>
 
                     <div className="">
-                        {deadLineCalculator(projectInfo.endDate , projectInfo.calenderMode)} days left
+                        {deadLineCalculator(projectInfo.endDate, projectInfo.calenderMode)} days left
                     </div>
                 </div>
 
@@ -70,7 +56,7 @@ const ProjectGridCard = ({ selectMode, projectInfo }: Prop) => {
                         position="center top"
                         color='var(--green)'
                         value={projectInfo.isDone}
-                        totalValue={projectInfo.isDone + projectInfo.unfinished}
+                        totalValue={projectInfo?.isDone + projectInfo?.unfinished}
                     />
                     <ValueContent
                         label='Not Completed'
@@ -83,11 +69,7 @@ const ProjectGridCard = ({ selectMode, projectInfo }: Prop) => {
                 </div>
 
             </div>
-
-
         </div>
-
-
     </>)
 }
-export default ProjectGridCard
+export default ProjectCardHOC(ProjectGridCard)

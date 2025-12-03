@@ -4,5 +4,6 @@
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
   ],
-  "compilerOptions": {"lib": ["DOM","ES2021"]}
+  "compilerOptions": {"lib": ["DOM","ES2021"], "noUnusedLocals": false, "noUnusedParameters": false},
+  
 }

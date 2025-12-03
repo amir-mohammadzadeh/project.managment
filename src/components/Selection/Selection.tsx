@@ -1,20 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import './Selection.css' // => Code 03
 import { BsChevronRight } from 'react-icons/bs'
 import type { Options, Prop } from './interfaces'
+import './Selection.css' // => Code 03
 
 
 const Selection = ({ className, defaultValue, value, onSelecte, optionList, label, searchAction, error }: Prop) => {
   const [openMenu, setOpenMenu] = useState(false)
   const [optins, setOptions] = useState<Options[]>([])
-  const selected2 = useRef<any | null>(optionList.find((i: { id: number | null }) => i.id == value))
-  //const [menuItems, setMenuItems] = useState(optionList)
-  //const menu_ref = useOutsideClick(setOpenMenu)
+  const selected2 = useRef<any | null>(null)
   const haveError = useRef(error ? true : false)
   const menu_ref = useRef(null)
 
 
   useEffect(() => {
+    selected2.current = optionList.find((i: { id: number | null }) => i.id == value)
     setOptions(optionList)
   }, [])
 
@@ -22,9 +21,9 @@ const Selection = ({ className, defaultValue, value, onSelecte, optionList, labe
   const selectHandler = (n: Options | null) => {
     onSelecte(n)
     selected2.current = n;
-    if (haveError.current && n != null) {
-      haveError.current = false;
-    } else if(n == null) haveError.current = true;
+    if (error) {
+      haveError.current = n == null ? true : false;
+    } 
     setOpenMenu(false)
   }
 

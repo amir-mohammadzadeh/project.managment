@@ -1,38 +1,71 @@
+import { useImperativeHandle, useRef, type Ref } from 'react';
 import SearchBox from '../SearchBox/SearchBox'
 import Selection, { CreateOptionList } from '../Selection/Selection'
-import './Header.css' // => Code 10
-
 import { IoGrid, IoList } from "react-icons/io5";
 import { FaCheckToSlot } from "react-icons/fa6";
-
-const test = [
-    { pid: 1, name: "mamad", age: 12 },
-    { pid: 2, name: "amir", age: 42 },
-    { pid: 3, name: "ali", age: 32 },
-    { pid: 4, name: "sajad", age: 22 },
-]
-
-const Header = ({ onSwitchView, onSelecteButtonActive }: Prop) => {
+import { useSelector } from 'react-redux';
+import type { RootState } from '../../Redux/store';
+import './Header.css' // => Code 10;
 
 
-    const sortingHandler = (payload: any) => {
-        const _item = test.find(i => i.pid == payload?.id)
-        console.log(payload, _item)
+interface Prop {
+    actionHandler: (actionType: string, payload: ActionPayload) => void;
+    ref: Ref<ExternalFunc>
+}
+
+export type ActionPayload = {
+    statusId?: number | null,
+    veiwMode?: string,
+    searchText?: string,
+    selectMode?: boolean,
+}
+
+export interface ExternalFunc {
+    setSelectModeDisabled: () => void,
+}
+
+const Header = ({ actionHandler, ref }: Prop) => {
+    const projectStatus = useSelector((state: RootState) => state._projectStatus)
+    const switchAllow = useRef<boolean>(true)
+    const selectButton_ref = useRef<HTMLDivElement>(null)
+
+    useImperativeHandle(ref, () => ({
+        setSelectModeDisabled() {
+            selectedStyleHandler()
+        }
+    }))
+
+
+    const searchHandler = (text: string) => {
+        actionHandler("SEARCH", { searchText: text })
     }
 
-    const selectButtonHandler = (e: React.MouseEvent<HTMLDivElement>) => {
-        e.currentTarget.classList.toggle("active_sb10")
-        const mode = e.currentTarget.getAttribute('data-value')
-        if(mode == "DISABLED"){
-            e.currentTarget.setAttribute('data-value',"ACTIVE")
-            onSelecteButtonActive(true)
-        }else{
-            e.currentTarget.setAttribute('data-value',"DISABLED")
-            onSelecteButtonActive(false)
+    const sortingHandler = (payload: any) => {
+        actionHandler("FILTER_BY_STATUS", { statusId: payload?.id || null })
+    }
+
+    const selectedStyleHandler = async () => {
+        let result = false;
+        selectButton_ref.current?.classList.toggle("active_sb10")
+        const mode = selectButton_ref.current?.getAttribute('data-value')
+        if (mode == "DISABLED") {
+            switchAllow.current = false;
+            selectButton_ref.current?.setAttribute('data-value', "ACTIVE")
+            result = true;
+        } else {
+            switchAllow.current = true;
+            selectButton_ref.current?.setAttribute('data-value', "DISABLED")
         }
+        return result;
+    }
+
+    const selectButtonHandler = async () => {
+        const modee = await selectedStyleHandler()
+        await actionHandler("SELECT_MODE", { selectMode: modee })
     }
 
     const viewToggle = (e: React.MouseEvent<HTMLDivElement>, mode: string) => {
+        if (!switchAllow.current) return;
         let _current, _prevent;
         switch (mode) {
             case "GRID":
@@ -48,7 +81,7 @@ const Header = ({ onSwitchView, onSelecteButtonActive }: Prop) => {
         _current?.classList.add("active_sb10")
         _prevent?.classList.remove("active_sb10")
 
-        onSwitchView(mode)
+        actionHandler("VIEW_TOGGLE", { veiwMode: mode })
     }
 
 
@@ -56,20 +89,20 @@ const Header = ({ onSwitchView, onSelecteButtonActive }: Prop) => {
         <div className="header-content_10" >
 
 
-            <SearchBox className="search-content_10" />
+            <SearchBox className="search-content_10" onSearch={searchHandler} />
 
 
             <div className="flex-center gap-4">
                 <Selection
                     className="selection_10"
-                    value={test[1].pid}
-                    optionList={CreateOptionList(test, "pid", "name")}
+                    defaultValue='All'
+                    optionList={CreateOptionList(projectStatus, "key", "title")}
                     onSelecte={sortingHandler}
                 />
 
                 <hr className="line_sb10" />
 
-                <div className="icon icon-center sort-btn_10" data-value={"DISABLED"} onClick={e => selectButtonHandler(e)}>
+                <div ref={selectButton_ref} className="icon icon-center sort-btn_10" data-value={"DISABLED"} onClick={selectButtonHandler}>
                     <FaCheckToSlot size={16} />
                 </div>
 
@@ -92,9 +125,3 @@ const Header = ({ onSwitchView, onSelecteButtonActive }: Prop) => {
     )
 }
 export default Header
-
-
-interface Prop {
-    onSwitchView: (mode: string) => void,
-    onSelecteButtonActive: (mode: boolean) => void,
-}
