@@ -1,0 +1,39 @@
+.form-btn_24 {
+    width: max-content;
+    min-width: 7rem;
+    border-radius: .25rem;
+    padding-inline:  1rem;
+    background-color: transparent;
+    color: var(--primary-light);
+    box-shadow: var(--card-shadow-2);
+}
+
+.form-btn_24:hover {
+    color: var(--primary);
+    scale: .98;
+}
+
+.form-btn_24:active {
+    box-shadow: var(--btn-shadow-2);
+}
+
+
+.confirm_24 {
+    width: max-content;
+    min-width: 6rem;
+    padding-inline-end: .75rem;
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.confirm_24:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+    scale: .98;
+}
+
+.confirm_24:active {
+    transition: .1s;
+    scale: .9;
+}
+

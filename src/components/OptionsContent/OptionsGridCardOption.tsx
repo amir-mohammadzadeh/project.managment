@@ -14,6 +14,7 @@ interface Props {
     onToggle: (status: boolean) => void,
 }
 
+const DELET_STATUS_KEY = 4
 
 export const OptionsGridCardOption = ({ onToggle,projectId,statusId }: Props) => {
     const id = useId()
@@ -38,14 +39,14 @@ export const OptionsGridCardOption = ({ onToggle,projectId,statusId }: Props) =>
 
 
     const deleteHandler = () => {
-        if(statusId == 3 ) return;
+        if(statusId == DELET_STATUS_KEY ) return;
         dispatch(deleteProject(projectId))
         menuButtonToggle(false)
         setDeletModal(false)
     }
 
     const cardEditHandler = () => {
-        if (statusId == 3) return;
+        if (statusId == DELET_STATUS_KEY) return;
         navigate("/edit-project/" + projectId)
     }
 

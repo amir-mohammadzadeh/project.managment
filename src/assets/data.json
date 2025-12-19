@@ -2,113 +2,113 @@
     "Projects": [
         {
             "projectId": 1,
-            "title": "Project (1)",
-            "companyName": "company shomare 1",
-            "startDate": "1404/09/01 - Azr",
-            "endDate": "1404/09/07",
-            "deadline": "7",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 1
+            "title": "Project 1",
+            "companyName": "Nova Tech",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.",
+            "startDate": "2025/12/25 - Dec",
+            "endDate": "2026/01/25 - Jan",
+            "deadline": 31,
+            "statusId": 1,
+            "calenderMode": "persian"
         },
         {
             "projectId": 2,
-            "title": "Project (2)",
-            "companyName": "company shomare 2",
-            "startDate": "2025/11/26 - Nov",
-            "endDate": "2025/12/26 - Nov",
-            "deadline": "30",
-            "calenderMode": "gregorian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 1
+            "title": "Project 2",
+            "companyName": "Blue Horizon",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "startDate": "2025/12/20 - Dec",
+            "endDate": "2026/01/22 - Jan",
+            "deadline": 33,
+            "statusId": 2,
+            "calenderMode": "persian"
         },
         {
             "projectId": 3,
-            "title": "Project (3)",
-            "companyName": "company shomare 3",
-            "startDate": "1404/05/21 - Mor",
-            "endDate": "1404/10/31",
-            "deadline": "30",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 1
+            "title": "Project 3",
+            "companyName": "Apex Solutions",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.",
+            "startDate": "",
+            "endDate": "",
+            "deadline": "",
+            "statusId": 3,
+            "calenderMode": "persian"
         },
         {
             "projectId": 4,
-            "title": "Project (4)",
-            "companyName": "company shomare 4",
-            "startDate": "1404/02/01 - Ord",
-            "endDate": "1404/10/31",
-            "deadline": "30",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 2
+            "title": "Project 4",
+            "companyName": "Orbit Labs",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud.",
+            "startDate": "2025/12/18 - Dec",
+            "endDate": "2026/01/20 - Jan",
+            "deadline": 33,
+            "statusId": 1,
+            "calenderMode": "persian"
         },
         {
             "projectId": 5,
-            "title": "Project (5)",
-            "companyName": "company shomare 5",
-            "startDate": "1404/02/01 - Ord",
-            "endDate": "1404/10/31",
-            "deadline": "30",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 2
+            "title": "Project 5",
+            "companyName": "Pixel Core",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation.",
+            "startDate": "2025/12/28 - Dec",
+            "endDate": "2026/02/10 - Feb",
+            "deadline": 44,
+            "statusId": 2,
+            "calenderMode": "persian"
         },
         {
             "projectId": 6,
-            "title": "Project (6)",
-            "companyName": "company shomare 6",
-            "startDate": "1404/02/01 - Ord",
-            "endDate": "1404/10/31",
-            "deadline": "30",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 2
+            "title": "Project 6",
+            "companyName": "Skyline Systems",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "startDate": "",
+            "endDate": "",
+            "deadline": "",
+            "statusId": 3,
+            "calenderMode": "persian"
         },
         {
             "projectId": 7,
-            "title": "Project (7)",
-            "companyName": "company shomare 7",
-            "startDate": "1404/02/01 - Ord",
-            "endDate": "1404/10/31",
-            "deadline": "30",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 1
+            "title": "Project 7",
+            "companyName": "Vertex Group",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco.",
+            "startDate": "2025/12/22 - Dec",
+            "endDate": "2026/01/30 - Jan",
+            "deadline": 39,
+            "statusId": 1,
+            "calenderMode": "persian"
         },
         {
             "projectId": 8,
-            "title": "Project (8)",
-            "companyName": "company shomare 8",
-            "startDate": "1404/02/01 - Ord",
-            "endDate": "1404/10/31",
-            "deadline": "30",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 1
+            "title": "Project 8",
+            "companyName": "Quantum Works",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.",
+            "startDate": "2025/12/26 - Dec",
+            "endDate": "2026/02/05 - Feb",
+            "deadline": 41,
+            "statusId": 2,
+            "calenderMode": "gregorian"
         },
         {
             "projectId": 9,
-            "title": "Project (9)",
-            "companyName": "company shomare 9",
-            "startDate": "1404/02/01 - Ord",
-            "endDate": "1404/10/31",
-            "deadline": "30",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 2
+            "title": "Project 9",
+            "companyName": "NextGen Soft",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris.",
+            "startDate": "2025/12/24 - Dec",
+            "endDate": "2026/01/28 - Jan",
+            "deadline": 35,
+            "statusId": 1,
+            "calenderMode": "gregorian"
         },
         {
             "projectId": 10,
-            "title": "Project (10)",
-            "companyName": "company shomare 10",
-            "startDate": "1404/02/01 - Ord",
-            "endDate": "1404/10/31",
-            "deadline": "30",
-            "calenderMode": "persian",
-            "discription": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, molestias.",
-            "statusId": 3
+            "title": "Project 10",
+            "companyName": "Ironclad Digital",
+            "discription": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "startDate": "2025/12/30 - Dec",
+            "endDate": "2026/02/15 - Feb",
+            "deadline": 47,
+            "statusId": 2,
+            "calenderMode": "persian"
         }
     ],
     "projectStatuse": [
@@ -124,203 +124,173 @@
         },
         {
             "statusId": 3,
-            "title": "Deleted",
+            "title": "Not Started",
             "key": 3
         },
         {
             "statusId": 4,
-            "title": "Not Started",
+            "title": "Deleted",
             "key": 4
-        }
-    ],
-    "todoCounts": [
-        {
-            "id": 1,
-            "projectId": 1,
-            "isDone": 88,
-            "unfinished": 24
-        },
-        {
-            "id": 2,
-            "projectId": 2,
-            "isDone": 91,
-            "unfinished": 5
-        },
-        {
-            "id": 3,
-            "projectId": 3,
-            "isDone": 40,
-            "unfinished": 12
-        },
-        {
-            "id": 4,
-            "projectId": 4,
-            "isDone": 14,
-            "unfinished": 0
-        },
-        {
-            "id": 5,
-            "projectId": 5,
-            "isDone": 28,
-            "unfinished": 0
-        },
-        {
-            "id": 6,
-            "projectId": 6,
-            "isDone": 85,
-            "unfinished": 0
-        },
-        {
-            "id": 7,
-            "projectId": 7,
-            "isDone": 72,
-            "unfinished": 99
-        },
-        {
-            "id": 8,
-            "projectId": 8,
-            "isDone": 97,
-            "unfinished": 14
-        },
-        {
-            "id": 9,
-            "projectId": 9,
-            "isDone": 56,
-            "unfinished": 0
-        },
-        {
-            "id": 10,
-            "projectId": 10,
-            "isDone": 83,
-            "unfinished": 69
         }
     ],
     "notes": [
         {
             "noteId": 1,
             "projectID": 1,
-            "text": "1) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.",
+            "createTime": "2025/11/25 - Nov",
             "isDone": false,
             "isPinned": false
         },
         {
             "noteId": 2,
             "projectID": 1,
-            "text": "2) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
-            "isDone": true,
-            "isPinned": true
-        },
-        {
-            "noteId": 3,
-            "projectID": 1,
-            "text": "3) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+            "createTime": "2025/12/02 - Dec",
             "isDone": false,
             "isPinned": false
         },
         {
-            "noteId": 4,
+            "noteId": 3,
             "projectID": 1,
-            "text": "4) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod.",
+            "createTime": "2025/12/10 - Dec",
+            "isDone": true,
+            "isPinned": false
+        },
+        {
+            "noteId": 4,
+            "projectID": 2,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.",
+            "createTime": "2025/11/15 - Nov",
             "isDone": false,
-            "isPinned": true
+            "isPinned": false
         },
         {
             "noteId": 5,
-            "projectID": 1,
-            "text": "5) لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.",
-            "createTime": "1404/06/06",
+            "projectID": 2,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod.",
+            "createTime": "2025/11/28 - Nov",
             "isDone": false,
-            "isPinned": true
+            "isPinned": false
         },
         {
             "noteId": 6,
-            "projectID": 1,
-            "text": "6) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 3,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+            "createTime": "",
             "isDone": false,
             "isPinned": false
         },
         {
             "noteId": 7,
-            "projectID": 1,
-            "text": "7) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 3,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.",
+            "createTime": "",
             "isDone": false,
             "isPinned": false
         },
         {
             "noteId": 8,
-            "projectID": 1,
-            "text": "8) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo,ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo,ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.Lorem ipsum dolor sit amet consectetur adipisicing elit.",
-            "createTime": "1404/06/06",
+            "projectID": 4,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.",
+            "createTime": "2025/11/10 - Nov",
             "isDone": false,
-            "isPinned": true
+            "isPinned": false
         },
         {
             "noteId": 9,
-            "projectID": 2,
-            "text": "1) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
-            "isDone": true,
+            "projectID": 4,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.",
+            "createTime": "2025/11/20 - Nov",
+            "isDone": false,
             "isPinned": false
         },
         {
             "noteId": 10,
-            "projectID": 2,
-            "text": "2) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 4,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+            "createTime": "2025/11/28 - Nov",
             "isDone": true,
             "isPinned": false
         },
         {
             "noteId": 11,
-            "projectID": 2,
-            "text": "3) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 5,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.",
+            "createTime": "2025/11/18 - Nov",
             "isDone": false,
-            "isPinned": true
+            "isPinned": false
         },
         {
             "noteId": 12,
-            "projectID": 2,
-            "text": "4) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 5,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.",
+            "createTime": "2025/12/05 - Dec",
             "isDone": false,
             "isPinned": false
         },
         {
             "noteId": 13,
-            "projectID": 2,
-            "text": "5) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 5,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+            "createTime": "2025/12/15 - Dec",
             "isDone": false,
-            "isPinned": false
+            "isPinned": true
         },
         {
             "noteId": 14,
-            "projectID": 3,
-            "text": "1) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 5,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.",
+            "createTime": "",
             "isDone": false,
             "isPinned": false
         },
         {
             "noteId": 15,
-            "projectID": 3,
-            "text": "2) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 7,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.",
+            "createTime": "2025/11/12 - Nov",
             "isDone": false,
             "isPinned": false
         },
         {
             "noteId": 16,
-            "projectID": 3,
-            "text": "3) Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum iste dignissimos debitis qui vitae explicabo, sequi aperiam hic unde incidunt.",
-            "createTime": "1404/06/06",
+            "projectID": 7,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+            "createTime": "2025/11/25 - Nov",
+            "isDone": false,
+            "isPinned": false
+        },
+        {
+            "noteId": 17,
+            "projectID": 8,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.",
+            "createTime": "2025/11/22 - Nov",
+            "isDone": false,
+            "isPinned": false
+        },
+        {
+            "noteId": 18,
+            "projectID": 9,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.",
+            "createTime": "2025/11/18 - Nov",
+            "isDone": false,
+            "isPinned": false
+        },
+        {
+            "noteId": 19,
+            "projectID": 9,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+            "createTime": "2025/12/02 - Dec",
+            "isDone": false,
+            "isPinned": false
+        },
+        {
+            "noteId": 20,
+            "projectID": 10,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.",
+            "createTime": "2025/11/28 - Nov",
             "isDone": false,
             "isPinned": false
         }

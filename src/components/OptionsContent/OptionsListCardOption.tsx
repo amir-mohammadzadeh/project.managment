@@ -13,7 +13,7 @@ interface Prop {
     statusId: number,
     onChange: (payload: boolean) => void,
 }
-
+const DELET_STATUS_KEY = 4
 
 export const OptionsListCardOption = ({ className, onChange, projectId, statusId }: Prop) => {
     const dispatch = useDispatch()
@@ -39,14 +39,14 @@ export const OptionsListCardOption = ({ className, onChange, projectId, statusId
     }
 
     const deleteHandler = () => {
-        if (statusId == 3) return;
+        if (statusId == DELET_STATUS_KEY) return;
         toggleCardMenuHandler()
         dispatch(deleteProject(projectId))
         setDeleteModal(false)
     }
 
     const editClickHandler = () => {
-        if (statusId == 3) return;
+        if (statusId == DELET_STATUS_KEY) return;
         navigate("/edit-project/" + projectId)
     }
 

@@ -60,9 +60,23 @@
     padding-block: 1rem .5rem;
 }
 
+.start-btn_12{
+    width: 90%;
+    margin-inline: auto;
+    background-color: var(--primary);
+    border: 2px solid transparent;
+    
+}
+
+.start-btn_12:hover{
+    background-color: transparent;
+    box-shadow: var(--btn-shadow-2);
+    color: var(--primary);
+}
 
 @media screen and (max-width: 980px) {
     .prj-card_12{
-        aspect-ratio: 0;
+        aspect-ratio: unset;
+        height: 17rem;
     }
 }

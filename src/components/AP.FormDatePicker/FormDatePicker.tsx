@@ -7,6 +7,7 @@ import gregorian_en from "react-date-object/locales/gregorian_en"
 import { useEffect, useRef, useState, type ChangeEvent, type MouseEvent } from 'react'
 import type { Value } from "react-multi-date-picker"
 import { useOutClicker } from '../../Hook/useOutsideClick'
+import useDateConvert from '../../Hook/useDateConvert'
 
 
 interface Prop {
@@ -14,7 +15,8 @@ interface Prop {
   onSelect: SelectFunc,
   currentDate: string | DateObject,
   currentMode: string,
-  editMode: boolean
+  editMode: boolean,
+  disabled?: boolean
 }
 
 interface PickerProp {
@@ -28,13 +30,15 @@ export type SelectFunc = (date: DateObject | null) => void;
 
 const DATE_FORMAT = "YYYY/MM/DD - MMM";
 
-const FormDatePicker = ({ className, onSelect, currentDate, currentMode, editMode }: Prop) => {
+const FormDatePicker = ({ className, onSelect, currentDate, currentMode, editMode, disabled }: Prop) => {
+  const convert = useDateConvert()
   const [persionMode, setPersionMode] = useState<boolean>(true);
   const [openDatePicker, setOpenDatePicker] = useState(false);
   const selectedDate = useRef<DateObject | undefined>(null)
 
   const NOW_EN = new DateObject({ locale: gregorian_en, format: DATE_FORMAT })
   const NOW_FA = new DateObject({ locale: persian_en, calendar: persian, format: DATE_FORMAT })
+
 
   //----> Handle Edit mode:
   useEffect(() => {
@@ -56,7 +60,7 @@ const FormDatePicker = ({ className, onSelect, currentDate, currentMode, editMod
     setPersionMode(id == "persian" ? true : false);
   }
 
-  const openDatePickerHandler = () => setOpenDatePicker(true);
+  const openDatePickerHandler = () => !disabled && setOpenDatePicker(true);
 
   useEffect(() => {
     onSelect(persionMode ? NOW_FA : NOW_EN)
@@ -64,12 +68,13 @@ const FormDatePicker = ({ className, onSelect, currentDate, currentMode, editMod
 
   const changTest = (date: DateObject | null) => {
     onSelect(date)
+    convert.toGregorian("1404/09/26 - Aza"!)
     selectedDate.current = date
     setOpenDatePicker(false)
   }
 
   return (
-    <div className={`container_18 ${className || ""}`}>
+    <div className={`container_18 ${className || ""}`} style={{ opacity: disabled ? 0.5 : 1 }}>
       <div className="row-label_18">
         Start At
       </div>
@@ -79,14 +84,14 @@ const FormDatePicker = ({ className, onSelect, currentDate, currentMode, editMod
         <label htmlFor="radio:persian" className="label_18">
 
           <div className="title_18">
-            <input type="radio" id="radio:persian" checked={persionMode} onChange={optionSelectHandler} />
+            <input type="radio" id="radio:persian" checked={persionMode} onChange={optionSelectHandler} disabled={disabled} />
             <span>
               Persian
             </span>
           </div>
 
           <div className="date-show_18" onClick={openDatePickerHandler}>
-            {selectedDate.current?.convert(persian, persian_en).toString() || NOW_FA.toString()}
+            {convert.toPersian(selectedDate.current!).toString() || NOW_FA.toString()}
           </div>
 
 
@@ -97,13 +102,13 @@ const FormDatePicker = ({ className, onSelect, currentDate, currentMode, editMod
 
         <label htmlFor="radio:gregorian" className="label_18">
           <div className="title_18">
-            <input type="radio" id="radio:gregorian" checked={!persionMode} onChange={optionSelectHandler} />
+            <input type="radio" id="radio:gregorian" checked={!persionMode} onChange={optionSelectHandler} disabled={disabled} />
             <span>
               Gregorian
             </span>
           </div>
           <div className="date-show_18" onClick={openDatePickerHandler}>
-            {selectedDate.current?.convert(gregorian, gregorian_en).toString() || NOW_EN.toString()}
+            {convert.toGregorian(selectedDate.current!).toString() || NOW_EN.toString()}
           </div>
 
         </label>
@@ -162,16 +167,11 @@ const DatePickerModal = ({ mode, onSelect, currentDate, closeHandl }: PickerProp
 
 
 export const deadLineCalculator = (endDate?: string, calendar?: string) => {
+  const convert = useDateConvert()
   const today = new DateObject()
   let _endDate = new DateObject({ date: endDate })
-  if (calendar == "persian") {
-    _endDate = new DateObject({
-      date: endDate,
-      locale: persian_en,
-      calendar: persian
-    })
-      .convert(gregorian, gregorian_en)
-  }
-
+  if (calendar == "persian")
+    _endDate = convert.toGregorian(endDate!)
+  
   return _endDate.toDays() - today.toDays();
 }

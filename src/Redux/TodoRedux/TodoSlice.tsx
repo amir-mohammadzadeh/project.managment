@@ -15,6 +15,7 @@ export const todoSlice = createSlice({
                 return {
                     ...item,
                     themeId: actions.payload.themeIdList[idx],
+                    projectStatus: actions.payload.psId
                 }
             })
             return newData

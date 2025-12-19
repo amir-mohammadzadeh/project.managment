@@ -1,0 +1,84 @@
+/* From Uiverse.io by alexruix */
+.loader {
+    --w: 200px;
+    --size: 15px;
+    --x1: calc(var(--w) / 2);
+    --ballcolor: #e0eb42;
+    --shadowcolor: #ffffff00;
+    --shadow: 0px 0 #ffffff00;
+}
+.loader {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    position: relative;
+    color: var(--ballcolor);
+    animation: shadowRolling 2s linear infinite;
+}
+
+
+@keyframes shadowRolling {
+
+    0% {
+        box-shadow: var(--shadow),
+            var(--shadow),
+            var(--shadow),
+            var(--shadow);
+    }
+
+    12% {
+        box-shadow: var(--x1) var(--ballcolor),
+            var(--shadow),
+            var(--shadow),
+            var(--shadow);
+    }
+
+    25% {
+        box-shadow: calc(var(--x1) + var(--size)) 0 var(--ballcolor),
+            var(--x1) 0 var(--ballcolor),
+            var(--shadow),
+            var(--shadow);
+    }
+
+    36% {
+        box-shadow: calc(var(--x1) + var(--size) * 2) 0 var(--ballcolor),
+            calc(var(--x1) + var(--size)) 0 var(--ballcolor),
+            calc(var(--x1)) 0 var(--ballcolor),
+            var(--shadow);
+    }
+
+    50% {
+        box-shadow: calc(var(--x1) + var(--size) * 3) 0 var(--ballcolor),
+            calc(var(--x1) + var(--size) * 2) 0 var(--ballcolor),
+            calc(var(--x1) + var(--size)) 0 var(--ballcolor),
+            var(--x1) 0 var(--ballcolor);
+    }
+
+    62% {
+        box-shadow: var(--w) 0 var(--shadowcolor),
+            calc(var(--x1) + var(--size) * 3) 0 var(--ballcolor),
+            calc(var(--x1) + var(--size) * 2) 0 var(--ballcolor),
+            calc(var(--x1) + var(--size)) 0 var(--ballcolor);
+    }
+
+    75% {
+        box-shadow: var(--w) 0 var(--shadowcolor),
+            var(--w) 0 var(--shadowcolor),
+            calc(var(--x1) + var(--size) * 3) 0 var(--ballcolor),
+            calc(var(--x1) + var(--size) * 2) 0 var(--ballcolor);
+    }
+
+    87% {
+        box-shadow: var(--w) 0 var(--shadowcolor),
+            var(--w) 0 var(--shadowcolor),
+            var(--w) 0 var(--shadowcolor),
+            calc(var(--x1) + var(--size) * 3) 0 var(--ballcolor);
+    }
+
+    100% {
+        box-shadow: var(--w) 0 var(--shadowcolor),
+            var(--w) 0 var(--shadowcolor),
+            var(--w) 0 var(--shadowcolor),
+            var(--w) 0 var(--shadowcolor);
+    }
+}

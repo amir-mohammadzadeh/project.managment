@@ -57,11 +57,28 @@
 }
 
 .add-card_p3{
+    position: relative;
     width: 100%;
     max-width: 50rem;
     height: 75%;
     min-height: 25rem;
-    border-radius: .5rem .5rem 1rem 1rem ;
-    background-color: var(--card-bg-1);
-    box-shadow: var(--card-shadow);
+}
+
+
+.loadding-content_p3{
+    position: absolute;
+    inset: 1px;
+    z-index: 1;
+    border-radius: .5rem .5rem 1rem 1rem;
+    background-color: #00000030;
+    backdrop-filter: blur(3px);
+    display: grid;
+    align-content: center;
+    justify-content: center;
+}
+
+.loader_p3{
+    --w: 15rem;
+    --size: 12px;
+    left: -7.5rem;
 }

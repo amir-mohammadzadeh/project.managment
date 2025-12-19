@@ -1,0 +1,59 @@
+/*
+.form-content_22 {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+*/
+
+.form_22 {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 3rem;
+    place-items: center start;
+    align-content: start;
+
+}
+
+.sub-title_22 {
+    grid-column: span 2;
+    place-self: center;
+    font-weight: normal !important;
+}
+
+
+.check-box_22 {
+    letter-spacing: .5px;
+}
+
+.check-box_22 input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--primary);
+}
+
+.disable-input_22 {
+    opacity: 0.3;
+}
+
+.disc-input_22 {
+    grid-column: span 2;
+}
+
+.disc-input_22 textarea {
+    --textArea-focus-h: 8rem;
+}
+
+
+/*_____ Footer & Buttons __________*/
+.form-footer_22 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+    gap: 1rem;
+    background-color: rgba(225, 223, 108, 0);
+}
+

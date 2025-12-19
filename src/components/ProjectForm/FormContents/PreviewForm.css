@@ -1,13 +1,6 @@
-.preview-form_23 {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    height: 100%;
-}
 
 .content_23 {
     flex-grow: 1;
-    max-height: 85%;
     padding: 1rem 2rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -17,12 +10,16 @@
     overflow-y: auto;
 }
 
-
+.error_23,
 .massege_23 {
     grid-area: msg;
     text-align: center;
     font-size: 1.5rem;
     color: var(--green);
+}
+
+.error_23{
+    color: var(--red);
 }
 
 .item_23 {
@@ -76,23 +73,5 @@
 }
 
 .empty-item_23 {
-    color: var(--red-100);
-}
-
-.reset-btn_23 {
-    width: max-content;
-    margin-inline-start: auto;
-    padding-inline: .75rem 1rem;
-    background-color: transparent;
-    color: var(--primary-light);
-    box-shadow: var(--card-shadow-2);
-}
-
-.reset-btn_23:hover {
-    color: var(--primary);
-    scale: .98;
-}
-
-.reset-btn_23:active {
-    box-shadow: var(--btn-shadow-2);
+    color: var(--red-50);
 }

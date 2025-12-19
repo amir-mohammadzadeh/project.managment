@@ -10,6 +10,7 @@ import ProjectListCard from '../../components/ProjectCard/ProjectListCard'
 import ProjectGridCard from '../../components/ProjectCard/ProjectGridCard'
 import DeleteModule from '../../components/DeleteModule/DeleteModule'
 import './ProjectsPage_p1.css';  // Code p1
+import { NO_PROJECT_IMG } from '../../assets/path';
 
 const ProjectsPage = () => {
   const dispatch = useDispatch()
@@ -118,6 +119,19 @@ const ProjectsPage = () => {
 
         </div>
 
+      }
+
+      {projectList.length == 0 &&
+        <div className="empty_list icon-center p-0 tect-center">
+          <div>
+            <div className="img mb-5" style={{ width: "clamp(20rem , 30vw , 30rem)" }}>
+              <img src={NO_PROJECT_IMG} style={{ marginInline: "auto" }} />
+            </div>
+            <span className="h1 m-0 text-light ">
+              No task added yet....
+            </span>
+          </div>
+        </div>
       }
 
       {projectViewMode == "GRID" &&

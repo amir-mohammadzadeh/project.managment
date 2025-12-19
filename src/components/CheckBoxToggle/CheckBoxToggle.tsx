@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react'
 import './CheckBoxToggle.css' // => Code 06
 
-const CheckBoxToggle = ({ className,labelClassName, onChecked, defaultValue,children }: Prop) => {
+const CheckBoxToggle = ({ className,labelClassName, onChecked, defaultValue,disabled,children }: Prop) => {
   const id = useId()
   const [checked, setChecked] = useState(false);
   useEffect(() => {
@@ -15,7 +15,7 @@ const CheckBoxToggle = ({ className,labelClassName, onChecked, defaultValue,chil
 
   return (
     <div className={`checkbox_06 un-selecte ${className}`}>
-      <input type="checkbox" id={id + "check"} checked={checked} onChange={canchHandler} />
+      <input type="checkbox" id={id + "check"} checked={checked} onChange={canchHandler} disabled={disabled} />
       {children &&
         <label htmlFor={id + "check"} className={`pointer ${labelClassName}`}>
           {children}
@@ -32,6 +32,7 @@ interface Prop {
   labelClassName?: string | "",
   defaultValue?: boolean,
   onChecked: (e: boolean) => void,
-  children?: ReactNode
+  disabled?:boolean,
+  children?: ReactNode,
   
 }

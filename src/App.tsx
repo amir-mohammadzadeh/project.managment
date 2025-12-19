@@ -9,8 +9,10 @@ import { useDispatch } from 'react-redux'
 import { setProjects } from './Redux/ProjectsReducer/ProjectsSlice'
 import { setStatusList } from './Redux/ProjectsStatusReducer/ProjectsStatusSlice'
 import LoadingPage from './pages/LoadingPage/LoadingPage'
+import useDateConvert from './Hook/useDateConvert'
 
 function App() {
+  const convert = useDateConvert()
   const dispatch = useDispatch()
   const [startApp, setStartApp] = useState(false);
 
@@ -20,12 +22,18 @@ function App() {
   useEffect(() => {
     //--->projects list:
     const getProjectList = async () => {
-      const dataList = getProjectList_Request();
-      const countList = getProjectTodoCount_Request();
+      const dataList = await getProjectList_Request();
+      const countList = await getProjectTodoCount_Request();
 
       const _newData = dataList.map(i => {
         const item = countList.find(j => j.projectId == i.projectId)
-        return { ...i, isDone: item?.isDone, unfinished: item?.unfinished }
+        return {
+          ...i,
+          isDone: item?.isDone,
+          unfinished: item?.unfinished,
+          startDate: i.calenderMode == "persian" ? convert.toPersian(i.startDate!).toString() : i.startDate,
+          endDate: i.calenderMode == "persian" ? convert.toPersian(i.endDate!).toString() : i.endDate,
+        }
       })
 
       dispatch(setProjects(_newData))
@@ -33,7 +41,7 @@ function App() {
 
     //----> Todo Count of Projects
     const getProjectStatusList = async () => {
-      const statusList = getProjectStatusList_Request() as ProjectStatus[];
+      const statusList = await getProjectStatusList_Request() as ProjectStatus[];
 
       dispatch(setStatusList(statusList));
     }
@@ -50,7 +58,7 @@ function App() {
 
   }, [])
 
-  if (!startApp) return <LoadingPage/>;
+  if (!startApp) return <LoadingPage />;
   else return (
     <>
       <div className="body-content">

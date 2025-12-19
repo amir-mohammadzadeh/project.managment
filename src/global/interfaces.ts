@@ -12,7 +12,8 @@ export interface Notes {
     createTime: string,
     isDone: boolean,
     isPinned: boolean,
-    themeId?: number
+    themeId?: number,
+    projectStatus?: number,
 }
 
 export interface ProjectData {
@@ -34,7 +35,7 @@ export interface ProjectTodoCount {
     unfinished: number
 }
 
-export interface Project extends ProjectData , Omit<ProjectTodoCount , "id"> {}
+export interface Project extends ProjectData, Omit<ProjectTodoCount, "id"> { }
 
 export interface ProjectStatus {
     statusId: number,

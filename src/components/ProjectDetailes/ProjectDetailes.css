@@ -3,10 +3,12 @@
     border-left: 2px solid var(--line-1);
     height: 100%;
     padding-block: 2rem .5rem;
+
 }
 
 .detailes-content_14 {
-    padding-inline: 1.75rem  1rem;
+    flex: 1;
+    padding-inline: 1.75rem 1rem;
     height: 100%;
     overflow-y: auto;
 }
@@ -49,6 +51,26 @@
     padding-inline-start: .75rem;
 }
 
+
+.footer_12 {
+    padding-inline: 1rem;
+}
+
+.start-btn_14 {
+    width: 50%;
+    background-color: var(--primary);
+    margin-inline-start: auto;
+    background-color: var(--primary);
+    border: 2px solid transparent;
+
+}
+
+.start-btn_14:hover {
+    background-color: transparent;
+    box-shadow: var(--btn-shadow-2);
+    color: var(--primary);
+}
+
 .collapse-btn_14 {
     position: absolute;
     top: calc(50% - 2.5rem);
@@ -71,12 +93,13 @@
     transition: .1s;
     box-shadow: none;
 }
-.collapse-active_14{
+
+.collapse-active_14 {
     transition: 0s;
     visibility: hidden !important;
 }
 
-.close-btn_14{
+.close-btn_14 {
     position: absolute;
     top: .25rem;
     left: .5rem;
@@ -86,7 +109,7 @@
     display: none;
 }
 
-.close-btn_14:hover{
+.close-btn_14:hover {
     cursor: pointer;
     color: var(--red);
     scale: 1.25;
@@ -100,6 +123,7 @@
         top: 1%;
         height: 98%;
         max-width: 22rem;
+        width: 100%;
         border: 0;
         border-radius: 1rem;
         box-shadow: var(--card-shadow);
@@ -113,51 +137,8 @@
     .collapse-btn_14 {
         visibility: visible;
     }
-    .close-btn_14{
+
+    .close-btn_14 {
         display: grid;
     }
 }
-
-/*
-
-@media screen and (max-width: 1400px) {
-    .detailes_14 {
-        border: 0;
-        border-bottom: 2px solid var(--line-1);
-    }
-
-    .detailes-content_14 {
-        position: relative;
-        padding-bottom: 1rem;
-        display: grid;
-        grid-template-columns: 2.5fr 1fr;
-        gap: 0 2rem;
-
-    }
-
-    .title_14 {
-        text-align: start;
-        margin: 0;
-    }
-
-    .status_14 {
-        position: absolute;
-        top: -1.5rem;
-        left: 1rem;
-    }
-
-    .detailes-item_14:nth-child(4) {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .detailes-item_14:nth-child(5) {
-        grid-column: 2;
-        grid-row: 2;
-    }
-
-    .detailes-item_14:nth-child(6) {
-        grid-column: 2;
-        grid-row: 3;
-    }
-}*/

@@ -92,6 +92,21 @@
     background-color: var(--green);
 }
 
+.start-btn_11{
+    width: 8rem;
+    background-color: transparent;
+    border: 2px solid transparent;
+    box-shadow: var(--btn-shadow-2);
+    color: var(--primary-light);
+    letter-spacing: 1px;
+}
+
+.start-btn_11:hover{
+    border-color: var(--primary-50);
+    box-shadow: var(--shadow-1);
+    color: var(--primary);
+}
+
 /*\_____ D A R K - M O D E _______/*/
 :root[theme="dark"] .prj-card_11 {
     box-shadow: var(--card-shadow);

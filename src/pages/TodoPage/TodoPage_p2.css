@@ -13,7 +13,8 @@
     transition: filter .3s;
     z-index: 1;
 }
-.todo-content_p2:has(.open_A17){
+
+.todo-content_p2:has(.open_A17) {
     z-index: unset;
 }
 
@@ -47,14 +48,6 @@
     background-color: var(--body-background);
 }
 
-.empty-notes_p2{
-    position: absolute;
-    inset: 0;
-}
-
-.empty_content_p2{
-
-}
 
 @media screen and (max-width: 1460px) {
     .project-info_p2 {
@@ -66,12 +59,12 @@
     .todo-grid_p2 {
         padding-inline: 1rem 1.75rem;
     }
-    
-    .page-content_p2{
+
+    .page-content_p2 {
         gap: 0;
     }
 
-    .project-info_p2{
+    .project-info_p2 {
         position: absolute;
         top: 0;
         right: 0;
@@ -79,7 +72,7 @@
         height: 100%;
         background-color: transparent;
         z-index: 2;
-        transition: backdrop-filter .3s ;
+        transition: backdrop-filter .3s;
     }
 }
 

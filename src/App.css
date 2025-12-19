@@ -1,6 +1,6 @@
 @import url(./global/globalStyles.css);
 
-.body-content{
+.body-content {
     max-width: 95rem;
     margin-inline: auto;
     height: 100dvh;
@@ -9,19 +9,29 @@
     display: grid;
     grid-template-rows: auto 1fr;
     grid-template-columns: auto 1fr;
-    grid-template-areas: "header header""navbar main";
+    grid-template-areas: "header header" "navbar main";
     gap: 1rem;
 }
-.header_content{
+
+.header_content {
     grid-area: header;
     width: 100%;
 }
-.sidemenu_content{
+
+.sidemenu_content {
     grid-area: navbar;
 }
-.main_content{
+
+.main_content {
+    position: relative;
     grid-area: main;
     overflow-y: auto;
+}
+
+.empty_list {
+    position: absolute;
+    inset: 0;
+    padding-bottom: 10%;
 }
 
 
@@ -29,30 +39,31 @@
     line-height: 0;
 }
 
-.img img{
+.img img {
     max-width: 100%;
     object-fit: cover;
     display: block;
 }
 
-.pointer{
+.pointer {
     cursor: pointer;
 }
 
-.un-selecte{
+.un-selecte {
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
 }
 
-.font-md{
+.font-md {
     font-size: .9rem;
 }
-.text-light{
+
+.text-light {
     color: var(--text-light);
 }
 
-.btn{
+.btn {
     width: 8rem;
     border: 0;
     text-align: center;
@@ -64,16 +75,16 @@
 }
 
 .no-scrollbar {
-  scrollbar-width: none;
+    scrollbar-width: none;
 }
 
 .no-scrollbar::-webkit-scrollbar-thumb {
-  width: 0;
-  height: 0;
+    width: 0;
+    height: 0;
 }
 
 /*______ CARD FLIP ________ */
-.flip_container{
+.flip_container {
     position: relative;
     width: 100%;
     height: 100%;
@@ -82,7 +93,7 @@
     transform-style: preserve-3d;
 }
 
-.flip_card{
+.flip_card {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -91,11 +102,11 @@
     backface-visibility: hidden;
 }
 
-.flip_back{
+.flip_back {
     transform: rotateY(180deg);
 }
 
-.flip_action{
+.flip_action {
     transform: rotateY(180deg);
 }
 

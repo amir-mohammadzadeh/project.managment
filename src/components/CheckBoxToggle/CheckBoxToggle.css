@@ -12,3 +12,7 @@
     color-scheme: light;
     cursor: pointer;
 }
+
+.checkbox_06:has(input:disabled) > *{
+   cursor: not-allowed ;
+}

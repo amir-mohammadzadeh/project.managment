@@ -1,27 +1,30 @@
-import './ProjectDetailes.css' // => Code 13
-import StatusContent from '../StatusContent/StatusContent'
-import { FaCaretLeft } from 'react-icons/fa6'
 import { useEffect, useRef, useState } from 'react'
-import { IoClose } from 'react-icons/io5'
 import { useParams } from 'react-router'
-import DATA from "../../assets/data.json"
-import type { Project } from '../../global/interfaces'
+import { IoClose } from 'react-icons/io5'
+import { useDispatch } from 'react-redux'
 import { deadLineCalculator } from '../AP.FormDatePicker/FormDatePicker'
+import { startProject } from '../../Redux/ProjectsReducer/ProjectsSlice'
+import { getProjectById_Request } from '../../assets/dataCenter'
+import { FaCaretLeft, FaHourglassStart } from 'react-icons/fa6'
+import StatusContent from '../StatusContent/StatusContent'
+import type { ProjectData } from '../../global/interfaces'
+import './ProjectDetailes.css' // => Code 13
 
 interface Prop {
 
 }
 
 const ProjectDetailes = ({ }: Prop) => {
+    const dispath = useDispatch()
     const params = useParams()
     const clopse_btn = useRef<HTMLDivElement>(null)
     const detailes_ref = useRef<HTMLDivElement>(null)
-    const [projectInfo, setProjectInfo] = useState<Project | null>(null);
+    const [projectInfo, setProjectInfo] = useState<ProjectData | null>(null);
 
     ///____________ Get Data from Servar ________________///
-    const getData = () => {
+    const getData = async () => {
         const _pID = params.projectID;
-        const project = DATA.Projects.find(i => i.projectId == Number(_pID)) as Project
+        let project = await getProjectById_Request(Number(_pID))!
         setProjectInfo(project)
     }
 
@@ -40,15 +43,17 @@ const ProjectDetailes = ({ }: Prop) => {
         clopse_btn.current?.classList.remove("collapse-active_14")
         clopse_btn.current?.parentElement?.style.removeProperty("--transform")
         setTimeout(() => {
-
             detailes_ref.current?.parentElement?.style.removeProperty("width")
             detailes_ref.current?.parentElement?.style.removeProperty("backdrop-filter")
         }, 300)
     }
 
+    const startProjectHandler = () => {
+        dispath(startProject(projectInfo?.projectId))
+    }
 
     return (
-        <div ref={detailes_ref} className="detailes_14">
+        <div ref={detailes_ref} className="detailes_14 flex-column gap-2">
             <div className="detailes-content_14 no-scrollbar">
                 <div className="h4 title_14">
                     {projectInfo?.title}
@@ -58,12 +63,22 @@ const ProjectDetailes = ({ }: Prop) => {
 
                 <DetaileItem label='Company' value={projectInfo?.companyName!} />
                 <DetaileItem label='Start At' value={projectInfo?.startDate!} />
-                <DetaileItem label='Deadline' value={`${deadLineCalculator(projectInfo?.endDate , projectInfo?.calenderMode)!} days left`} />
+                <DetaileItem label='Deadline' value={`${deadLineCalculator(projectInfo?.endDate, projectInfo?.calenderMode)!} days left`} />
                 <DetaileItem label='End At' value={projectInfo?.endDate!} />
                 <DetaileItem label='Discription' value={projectInfo?.discription!} />
 
 
             </div>
+            {projectInfo?.statusId == 3 &&
+                <div className="px-4">
+                    <button className="btn  flex-center gap-2 justfy-center mb-2 start-btn_14" onClick={startProjectHandler}>
+                        <span className="icon">
+                            <FaHourglassStart />
+                        </span>
+                        Start
+                    </button>
+                </div>
+            }
 
             <div ref={clopse_btn} className="collapse-btn_14 icon-center" onClick={collapseButtonHandler}>
                 <span className="icon">

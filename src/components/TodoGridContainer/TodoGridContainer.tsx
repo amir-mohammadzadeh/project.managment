@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-//import { useParams } from 'react-router';
-import { useDispatch, useSelector } from 'react-redux';
 import { deleteNote, editTodoNote, setTodoDone, setTodoList, setTodoPin } from '../../Redux/TodoRedux/TodoSlice';
+import TodoPreviewModal from '../TodoPreviewModal/TodoPreviewModal';
+import { getProjectTodoList_Request } from '../../assets/dataCenter';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import DeleteModule from '../DeleteModule/DeleteModule';
+import { useDispatch, useSelector } from 'react-redux';
 import type { Notes } from '../../global/interfaces';
 import type { RootState } from '../../Redux/store';
 import ToDoCard from '../ToDoCard/ToDoCard';
-import TodoPreviewModal from '../TodoPreviewModal/TodoPreviewModal';
-import DeleteModule from '../DeleteModule/DeleteModule';
-import DATA from "../../assets/data.json"
 import { useParams } from 'react-router';
+import { NO_TODO_IMG } from '../../assets/path';
 
 interface Prop {
     className?: string | ""
@@ -29,6 +29,7 @@ const TodoGridContainer = ({ className }: Prop) => {
     const content = useRef<HTMLDivElement>(null);
     const THEME = useSelector((state: RootState) => state._theme)
     const NoteList = useSelector((state: RootState) => state._notes)
+    const currentProject = useSelector((state: RootState) => state._projects.find(i => i.projectId == Number(params.projectID)))
 
 
     useEffect(() => {
@@ -38,7 +39,7 @@ const TodoGridContainer = ({ className }: Prop) => {
     }, [deleteCard, preview])
 
     useEffect(() => {
-        todoListGenrator(getData())
+        getData()
     }, [])
 
     useEffect(() => {
@@ -47,9 +48,10 @@ const TodoGridContainer = ({ className }: Prop) => {
 
 
     ///____________ Get Data from Servar ________________///
-    const getData = () => {
+    const getData = async () => {
         const _pID = params.projectID;
-        return DATA.notes.filter(i => i.projectID == Number(_pID)).reverse()
+        const todo_list = await getProjectTodoList_Request(Number(_pID))
+        todoListGenrator(todo_list.reverse())
     }
 
     ///_________ Create and set list of Todos ____________///
@@ -58,6 +60,7 @@ const TodoGridContainer = ({ className }: Prop) => {
 
         const _lists = {
             data: firstData,
+            psId: currentProject?.statusId,
             themeIdList: themeGenrator(firstData.length)
         }
         dispatch(setTodoList(_lists))
@@ -155,10 +158,15 @@ const TodoGridContainer = ({ className }: Prop) => {
             {!pending && NotesCotent}
 
             {!pending && NoteList.length == 0 &&
-                <div className="empty-notes_p2 icon-center">
-                    <span className="h1 m-0 text-light">
-                        No notes added yet....
-                    </span>
+                <div className="empty_list icon-center tect-center">
+                    <div>
+                        <div className="img mb-5" style={{ width: "clamp(15rem , 30vw , 20rem)", opacity: 0.5 }}>
+                            <img src={NO_TODO_IMG} style={{ marginInline: "auto" }} />
+                        </div>
+                        <span className="h1 m-0 text-light ">
+                            No task added yet....
+                        </span>
+                    </div>
                 </div>
             }
 

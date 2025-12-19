@@ -1,5 +1,7 @@
 .input-box_07 {
     --input-h: 2.5rem;
+    --textArea-focus-h: 5rem;
+    --duration: .3s;
     padding-top: .75rem;
     position: relative;
     width: 100%;
@@ -15,11 +17,10 @@
     width: 0%;
     height: 1px;
     background-color: var(--border);
-    transition: .3s;
-
+    transition: var(--duration);
 }
 
-.input-box_07 textarea ,
+.input-box_07 textarea,
 .input-box_07 input {
     width: 100%;
     height: var(--input-h);
@@ -32,21 +33,23 @@
 }
 
 .input-box_07 textarea::placeholder,
-.input-box_07 input::placeholder{
+.input-box_07 input::placeholder {
     opacity: 0;
-    transition: .3s .1s;
+    transition: var(--duration) .1s;
     color: var(--text-xlight);
 }
 
 .input-box_07 textarea:focus::placeholder,
-.input-box_07 input:focus::placeholder{
+.input-box_07 input:focus::placeholder {
     opacity: 1;
 }
 
 .input-box_07 textarea {
     resize: none;
     transform: translateY(.35rem);
-    height: auto;
+    height: var(--input-h);
+    transition: var(--duration);
+    min-height: max-content;
 }
 
 
@@ -58,7 +61,7 @@
     background-color: inherit;
 }
 
-.input-box_07:has(textarea){
+.input-box_07:has(textarea) {
     padding-top: 1rem;
 }
 
@@ -70,41 +73,55 @@
     cursor: pointer;
 }
 
-.input-box_07:has(textarea) .letter_07{
+.input-box_07:has(textarea) .letter_07 {
     transform: translateY(110%);
 }
 
 
 .input-box_07:has(textarea:not(:empty)):before,
-.input-box_07:has(textarea:focus)::before ,
-.input-box_07:has(input:not([value = ""]))::before,
+.input-box_07:has(textarea:focus)::before,
+.input-box_07:has(input:not([value=""]))::before,
 .input-box_07:has(input:focus)::before {
     width: 100%;
 }
+
 .input-box_07 textarea:focus {
-    height: 3rem;
+    height: var(--textArea-focus-h);
 }
 
-.input-box_07 textarea:not(:empty) ~ label,
-.input-box_07 textarea:focus ~ label ,
-.input-box_07 input:not([value = ""]) ~ label,
-.input-box_07 input:focus ~ label {
+.input-box_07 textarea:not(:empty, :focus) {
+    height: 4.25rem;
+}
+
+.input-box_07 textarea:not(:empty)~label,
+.input-box_07 textarea:focus~label,
+.input-box_07 input:not([value=""])~label,
+.input-box_07 input:focus~label {
     left: .75rem;
     top: 0;
 }
 
-.input-box_07 textarea:not(:empty) ~ label .letter_07,
-.input-box_07 input:not([value = ""]) ~ label .letter_07,
-.input-box_07 textarea:focus ~ label .letter_07 ,
-.input-box_07 input:focus ~ label .letter_07 {
+.input-box_07 textarea:not(:empty)~label .letter_07,
+.input-box_07 input:not([value=""])~label .letter_07,
+.input-box_07 textarea:focus~label .letter_07,
+.input-box_07 input:focus~label .letter_07 {
     transform: translateY(0);
     padding-inline: 1px;
 }
 
-.error_07 .letter_07{
+.input-box_07:has(input:disabled, textarea:disabled) {
+    opacity: .5;
+}
+
+.input-box_07:has(input:disabled, textarea:disabled) * {
+    cursor: not-allowed;
+}
+
+.error_07 .letter_07 {
     color: var(--red) !important;
 }
+
 .error_07 textarea,
-.error_07 input{
+.error_07 input {
     border-color: var(--red);
 }

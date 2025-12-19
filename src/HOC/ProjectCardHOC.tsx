@@ -1,6 +1,8 @@
-import { useEffect, useRef, type JSX, type Ref } from "react"
+import { useEffect, useRef, type JSX, type MouseEvent, type Ref } from "react"
 import { useNavigate } from "react-router"
 import type { Project } from "../global/interfaces"
+import { useDispatch } from "react-redux"
+import { startProject } from "../Redux/ProjectsReducer/ProjectsSlice"
 
 
 export interface ComponentProp {
@@ -14,6 +16,7 @@ export interface HOCpassProps {
     cardSelecteHandler: (payload: boolean) => void,
     cardClickHandler: () => void,
     cardClickStatusHandler: (status: boolean) => void,
+    onStart: (ev:MouseEvent<HTMLButtonElement>) => void,
     cardContent: Ref<HTMLDivElement>,
 }
 
@@ -47,6 +50,8 @@ const ProjectCardHOC = (Component: JSX.ElementType) => {
             if (clickAllow.current) return;
             navigate('/todo-list/' + projectInfo.projectId)
         }
+
+
 
         return <Component
             {...props}

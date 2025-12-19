@@ -13,12 +13,14 @@ interface Prop {
   onAction: TodoActionFunc,
   previewMode?: boolean | false,
 }
+const NOT_START_KEY = 3;
 
-const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId, text }: Prop & Notes) => {
+const NoteCard = ({ onAction, previewMode, createTime, isDone, projectStatus, isPinned, noteId, text }: Prop & Notes) => {
   const cardContent = useRef<HTMLDivElement | null>(null)
 
 
   const isDoneHandler = async (_s: boolean) => {
+    if (projectStatus == NOT_START_KEY) return;
     const card = cardContent.current?.parentElement?.parentElement;
     const _opt = { id: noteId, status: _s };
     if (_s && !previewMode) {
@@ -118,6 +120,7 @@ const NoteCard = ({ onAction, previewMode, createTime, isDone, isPinned, noteId,
             labelClassName="img"
             defaultValue={isDone}
             onChecked={isDoneHandler}
+            disabled={projectStatus == NOT_START_KEY}
           >
             <div className="img-mask" style={{ "--mask-img": `url(${DONE_BUTTON_IMG})` } as CSSProperties} />
 

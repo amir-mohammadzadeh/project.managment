@@ -10,16 +10,21 @@
     text-align: center !important;
 }
 
+.flex-center,
+.flex-column,
 .flex {
     display: flex;
 }
 
 .flex-center {
-    display: flex;
     align-items: center;
 }
 
-.grow{
+.flex-column {
+    flex-direction: column;
+}
+
+.grow {
     flex-grow: 1 !important;
 }
 
@@ -68,7 +73,9 @@
     gap: 1rem !important;
 }
 
-.p-0 {}
+.p-0 {
+    padding: 0 !important;
+}
 
 .p-1 {
     padding: .25rem !important;
